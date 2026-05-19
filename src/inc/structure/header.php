@@ -130,6 +130,15 @@ if (!function_exists('aemi_header_branding'))
 		{
 			if ($has_custom_logo || $has_jetpack_logo || $has_aemi_logo)
 			{
+				/*
+				 * The logo is the LCP candidate on every above-the-fold
+				 * paint. Always emit width + height (CLS fix) and a
+				 * `decoding="async"` attribute. The visible variant gets
+				 * `fetchpriority="high"`; the offscreen scheme variant
+				 * (only one of light/dark is visible at a time, the
+				 * other is `display:none`) gets `loading="lazy"` so the
+				 * browser does not fetch it eagerly (P1b P-07).
+				 */
 				?><div id="site-logo"><?php
 				if ($has_light_scheme_logo && ($color_scheme != 'dark' || $scheme_user_pref))
 				{
@@ -137,12 +146,12 @@ if (!function_exists('aemi_header_branding'))
 					?><div class="light-scheme-logo"><?php
 
 					printf(
-						'<a href="%1$s" class="custom-logo-link" title="%2$s • %3$s" rel="home"><img src="%4$s" alt="%2$s" height="40"%5$s></a>',
+						'<a href="%1$s" class="custom-logo-link" title="%2$s • %3$s" rel="home"><img src="%4$s" alt="%2$s" width="92" height="40" decoding="async"%5$s></a>',
 						esc_url(home_url()),
 						esc_attr(get_bloginfo('name')),
 						esc_attr__('Home', 'aemi'),
 						esc_url(aemi_ensure_https($light_scheme_logo)),
-						$lazy_load ? ' loading="lazy"' : ''
+						$lazy_load ? ' loading="lazy"' : ' fetchpriority="high"'
 					);
 
 					?></div><?php
@@ -171,7 +180,7 @@ if (!function_exists('aemi_header_branding'))
 						echo '<div>';
 					}
 					printf(
-						'<a href="%1$s" class="custom-logo-link" title="%2$s • %3$s" rel="home"><img src="%4$s" alt="%2$s" height="40"></a>',
+						'<a href="%1$s" class="custom-logo-link" title="%2$s • %3$s" rel="home"><img src="%4$s" alt="%2$s" width="92" height="40" decoding="async" fetchpriority="high"></a>',
 						esc_url(home_url()),
 						esc_attr(get_bloginfo('name')),
 						esc_attr__('Home', 'aemi'),
@@ -183,13 +192,19 @@ if (!function_exists('aemi_header_branding'))
 				{
 					?><div class="dark-scheme-logo"><?php
 
+					/*
+					 * The dark-scheme logo is the alternate; the visible
+					 * one is the light-scheme block above (unless the
+					 * user / current scheme prefers dark, in which case
+					 * $lazy_load is false and we promote this to high).
+					 */
 					printf(
-						'<a href="%1$s" class="custom-logo-link" title="%2$s • %3$s" rel="home"><img src="%4$s" alt="%2$s" height="40"%5$s></a>',
+						'<a href="%1$s" class="custom-logo-link" title="%2$s • %3$s" rel="home"><img src="%4$s" alt="%2$s" width="92" height="40" decoding="async"%5$s></a>',
 						esc_url(home_url()),
 						esc_attr(get_bloginfo('name')),
 						esc_attr__('Home', 'aemi'),
 						esc_url(aemi_ensure_https($dark_scheme_logo)),
-						$lazy_load ? ' loading="lazy"' : ''
+						$lazy_load ? ' loading="lazy"' : ' fetchpriority="high"'
 					);
 
 					?></div><?php

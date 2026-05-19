@@ -32,9 +32,24 @@ if (!function_exists('aemi_type'))
 
 if (!function_exists('aemi_post_thumbnail'))
 {
-	function aemi_post_thumbnail($size)
+	/**
+	 * Output the post thumbnail with per-context image attributes.
+	 *
+	 * Callers pass `$attrs` to influence LCP behaviour:
+	 *   - The singular path (single.php / page.php) wants
+	 *     `fetchpriority => high` + `decoding => async` so the hero
+	 *     image is fetched early (P1b P-09).
+	 *   - Loop paths (loop.php / archive.php / search.php) want
+	 *     `loading => lazy` + `decoding => async` to keep below-the-
+	 *     fold thumbnails off the critical path.
+	 *
+	 * `itemprop` is preserved for the Schema.org consumers that the
+	 * theme has shipped with since 1.x.
+	 */
+	function aemi_post_thumbnail($size, $attrs = [])
 	{
-		the_post_thumbnail($size, [ 'itemprop' => 'image' ]);
+		$attrs = array_merge( [ 'itemprop' => 'image' ], $attrs );
+		the_post_thumbnail($size, $attrs);
 	}
 }
 
@@ -52,13 +67,17 @@ if (!function_exists('aemi_featured_image'))
 			{
 				if (!$no_img)
 				{
+					$loop_attrs = [
+						'loading'  => 'lazy',
+						'decoding' => 'async',
+					];
 					if (is_sticky())
 					{
-						aemi_post_thumbnail('aemi-mid');
+						aemi_post_thumbnail('aemi-mid', $loop_attrs);
 					}
 					else
 					{
-						aemi_post_thumbnail('aemi-small');
+						aemi_post_thumbnail('aemi-small', $loop_attrs);
 					}
 				}
 			}
@@ -66,7 +85,10 @@ if (!function_exists('aemi_featured_image'))
 			{
 				if ($single_attachment)
 				{
-					aemi_post_thumbnail('aemi-large');
+					aemi_post_thumbnail('aemi-large', [
+						'fetchpriority' => 'high',
+						'decoding'      => 'async',
+					]);
 				}
 			}
 			?></div><?php
