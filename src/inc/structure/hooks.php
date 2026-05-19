@@ -46,7 +46,6 @@ add_action( 'save_post',					'aemi_category_transient_flusher' );
 add_action( 'enqueue_block_editor_assets',	'aemi_gutenberg_editor_style' );
 add_filter( 'document_title_parts',			'aemi_title_parts' );
 add_filter( 'document_title_separator',		'aemi_title_separator' );
-add_action( 'widget_init',					'aemi_custom_rss_init' );
 
 // -- Head -- //
 add_action( 'aemi_head', 					'aemi_ga_script', 10 );
