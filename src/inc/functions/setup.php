@@ -53,16 +53,17 @@ if (!function_exists('aemi_setup'))
 			'script',
 			'style',
 		] );
-		add_theme_support( 'align-wide' );
-		add_theme_support( 'site-logo' );
-		// add_theme_support( 'wp-block-styles' );
-		add_theme_support( 'custom-line-height' );
-		add_theme_support( 'custom-units' );
-		//add_theme_support( 'custom-units', 'rem', 'em' );
 
-		add_theme_support( 'responsive-embeds' );
-		add_theme_support( 'experimental-link-color' );
-		add_theme_support( 'experimental-custom-spacing' );
+		/*
+		 * The following supports are provided by theme.json (v3):
+		 *   - align-wide                  -> settings.layout.wideSize
+		 *   - responsive-embeds           -> default since WP 5.9
+		 *   - custom-line-height          -> settings.typography.lineHeight
+		 *   - custom-units                -> settings.spacing.units
+		 *   - experimental-link-color     -> settings.color.link
+		 *   - experimental-custom-spacing -> settings.spacing.customSpacingSize
+		 *   - site-logo                   -> Jetpack-only shim; core uses custom-logo
+		 */
 
 		add_theme_support( 'editor-styles' );
 		// add_theme_support( 'dark-editor-style' );
