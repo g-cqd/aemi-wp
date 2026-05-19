@@ -6,7 +6,7 @@ if (!function_exists('aemi_aside_search'))
     {
         if (get_theme_mod('aemi_search_button_display', 1) == 1)
         {
-            ?><div id="search-wrapper" class="wrapper">
+            ?><div id="search-wrapper" class="wrapper" aria-hidden="true" inert>
 		    	<?php get_search_form(); ?>
             </div><?php
         }
@@ -21,7 +21,7 @@ if (!function_exists('aemi_aside_wrapper_menu'))
 		$has_header_menu = has_nav_menu('header-menu');
 		$has_overlay_menu = has_nav_menu('overlay-menu');
 
-		?><nav id="navigation-wrapper" class="wrapper"><?php
+		?><nav id="navigation-wrapper" class="wrapper" aria-label="<?php echo esc_attr__('Primary', 'aemi'); ?>" aria-hidden="true" inert><?php
 
             if (has_nav_menu('header-menu'))
             {

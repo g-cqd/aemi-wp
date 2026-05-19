@@ -46,7 +46,7 @@ if (!function_exists('aemi_footer_menu'))
 	{
 		if (has_nav_menu('footer-menu'))
 		{
-			?><nav id="footer-menu"><?php
+			?><nav id="footer-menu" aria-label="<?php echo esc_attr__('Footer', 'aemi'); ?>"><?php
 				wp_nav_menu([
 					'theme_location' => 'footer-menu',
 					'depth' => '1'

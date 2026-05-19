@@ -8,7 +8,7 @@ import ColorScheme from './src/colorScheme.js';
 import { byClass, byId, is, isFunction, isset, requestFrame } from './src/dom.js';
 import { aemi, Environment } from './src/environment.js';
 import Lightbox from './src/lightbox.js';
-import { addNoOpener, doToggle, isToggled } from './src/theme.js';
+import { addNoOpener, announce, doToggle, getFocusable, isToggled, trapFocus } from './src/theme.js';
 
 aemi.set( 'global', getGlobal() );
 aemi.set( 'site-header', byId( 'site-header' ) );
@@ -129,6 +129,9 @@ try {
 }
 catch ( _ ) {
     aemi.push( () => {
+        // Track the element that triggered each open overlay so we can
+        // restore focus on close.
+        aemi.set( 'overlay-focus-return', null, true );
         for ( const toggler of byClass( 'toggle' ) ) {
             toggler.addEventListener( 'click', () => {
                 const id = data( toggler, 'target' );
@@ -138,6 +141,42 @@ catch ( _ ) {
                 doToggle( toggler );
             } );
         }
+        // Global Escape: close any open overlay and return focus to the
+        // toggle that opened it.
+        document.addEventListener( 'keydown', ev => {
+            if ( ev.key !== 'Escape' ) {
+                return;
+            }
+            const toggles = [ aemi.get( 'nav-toggle' ), aemi.get( 'sea-toggle' ) ];
+            for ( const t of toggles ) {
+                if ( t && isToggled( t ) ) {
+                    const wrapperId = data( t, 'target' );
+                    if ( isset( wrapperId ) ) {
+                        doToggle( byId( wrapperId ) );
+                    }
+                    doToggle( t );
+                    t.focus();
+                    return;
+                }
+            }
+        } );
+        // Tab key: trap focus inside the open overlay wrapper.
+        document.addEventListener( 'keydown', ev => {
+            if ( ev.key !== 'Tab' ) {
+                return;
+            }
+            const toggles = [ aemi.get( 'nav-toggle' ), aemi.get( 'sea-toggle' ) ];
+            for ( const t of toggles ) {
+                if ( t && isToggled( t ) ) {
+                    const wrapperId = data( t, 'target' );
+                    const wrapper = isset( wrapperId ) ? byId( wrapperId ) : null;
+                    if ( wrapper ) {
+                        trapFocus( ev, wrapper );
+                    }
+                    return;
+                }
+            }
+        } );
     } );
 }
 try {
@@ -284,7 +323,36 @@ catch ( _ ) {
                         doToggle( alt );
                     }
                 }
-                if ( target === aemi.get( 'sea-toggle' ) && aemi.assert( 'sea-input' ) ) {
+                // Sync ARIA + inert state on the matching wrapper, and
+                // move focus into the overlay when it opens.
+                const wrapperId = data( target, 'target' );
+                const wrapper = isset( wrapperId ) ? byId( wrapperId ) : null;
+                const expanded = isToggled( target );
+                target.setAttribute( 'aria-expanded', expanded ? 'true' : 'false' );
+                if ( wrapper ) {
+                    if ( expanded ) {
+                        wrapper.removeAttribute( 'aria-hidden' );
+                        wrapper.removeAttribute( 'inert' );
+                        const isSearch = target === aemi.get( 'sea-toggle' );
+                        const label = isSearch ? 'Search open' : 'Menu open';
+                        announce( label );
+                        // Move focus into the overlay on next tick so the
+                        // browser sees the wrapper as no-longer-inert.
+                        Wait.promiseDelay( () => {
+                            const focusable = getFocusable( wrapper );
+                            if ( focusable.length > 0 ) {
+                                focusable[0].focus();
+                            }
+                        }, 50 );
+                    }
+                    else {
+                        wrapper.setAttribute( 'aria-hidden', 'true' );
+                        wrapper.setAttribute( 'inert', '' );
+                        const isSearch = target === aemi.get( 'sea-toggle' );
+                        announce( isSearch ? 'Search closed' : 'Menu closed' );
+                    }
+                }
+                if ( target === aemi.get( 'sea-toggle' ) && aemi.assert( 'sea-input' ) && expanded ) {
                     Wait.promiseDelay( () => {
                         aemi.get( 'sea-input' ).focus();
                     }, 200 );

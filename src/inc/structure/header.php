@@ -39,10 +39,10 @@ if (!function_exists('aemi_overlay_menu'))
 
 		$just_mobile = !($scheme_selector || $has_overlay_menu || $overlay_widgets);
 
-		?><button id="navigation-toggle" title="<?php echo esc_attr__('Menu', 'aemi') ?>" data-target="navigation-wrapper" class="no-style toggle <?php echo esc_attr( $just_mobile ? 'just-mobile' : '') ?>">
-			<span class="top-bar" ></span>
-			<span class="middle-bar" ></span>
-			<span class="bottom-bar" ></span>
+		?><button id="navigation-toggle" type="button" aria-expanded="false" aria-controls="navigation-wrapper" aria-label="<?php echo esc_attr__('Menu', 'aemi') ?>" data-target="navigation-wrapper" class="no-style toggle <?php echo esc_attr( $just_mobile ? 'just-mobile' : '') ?>">
+			<span class="top-bar" aria-hidden="true"></span>
+			<span class="middle-bar" aria-hidden="true"></span>
+			<span class="bottom-bar" aria-hidden="true"></span>
 		</button><?php
 	}
 }
@@ -202,8 +202,8 @@ if (!function_exists('aemi_header_search'))
 	{
 		if (is_enabled('aemi_search_button_display', 1))
 		{
-			?><button id="search-toggle" title="<?php echo esc_attr__('Search', 'aemi') ?>" class="no-style toggle" data-target="search-wrapper">
-				<span class="search-icon"></span>
+			?><button id="search-toggle" type="button" aria-expanded="false" aria-controls="search-wrapper" aria-label="<?php echo esc_attr__('Search', 'aemi') ?>" class="no-style toggle" data-target="search-wrapper">
+				<span class="search-icon" aria-hidden="true"></span>
 			</button><?php
 		}
 	}
