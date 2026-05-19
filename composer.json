@@ -35,7 +35,7 @@
     "scripts": {
         "lint": "phpcs --standard=phpcs.xml.dist",
         "lint:fix": "phpcbf --standard=phpcs.xml.dist",
-        "static": "phpstan analyse --configuration=phpstan.neon.dist --memory-limit=512M",
+        "static": "phpstan analyse --configuration=phpstan.neon.dist --memory-limit=2G",
         "rector": "rector process --dry-run --config=rector.php",
         "rector:apply": "rector process --config=rector.php",
         "test": "phpunit",
