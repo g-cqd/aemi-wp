@@ -79,7 +79,7 @@ if ( ! function_exists( 'aemi_scripts' ) ) {
 		 * strategy and footer placement; we simply enqueue it.
 		 */
 		if (
-			is_enabled( 'aemi_display_comments', 1 ) &&
+			aemi_is_enabled( 'aemi_display_comments', 1 ) &&
 			is_singular() && comments_open() &&
 			get_option( 'thread_comments' )
 		) {

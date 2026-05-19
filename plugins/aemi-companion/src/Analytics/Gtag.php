@@ -115,9 +115,13 @@ final class Gtag {
 
 		$loader_src = esc_url( add_query_arg( 'id', $ga_id, 'https://www.googletagmanager.com/gtag/js' ) );
 
+		// Inline tag is intentional: we need a synchronous tag with `async`
+		// attribute in <head> so consent-managed analytics behaves predictably.
+		// `wp_enqueue_script` cannot express `async` independent of a strategy.
+		// phpcs:ignore WordPress.WP.EnqueuedResources.NonEnqueuedScript -- intentional async tag in head, see comment above.
 		printf(
 			'<script async src="%1$s"></script>' . "\n",
-			$loader_src // already escaped above
+			esc_url( $loader_src )
 		);
 
 		$inline = sprintf(

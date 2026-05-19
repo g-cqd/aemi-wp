@@ -20,8 +20,8 @@ if ( have_comments() ) {
 			<h2 class="comments-title h1">
 			<?php
 			printf(
-				/* translators: 1: Number of comments. 2: Post title. */
 				esc_html(
+					/* translators: 1: Number of comments. 2: Post title. */
 					_nx(
 						'%1$s Comment on %2$s',
 						'%1$s Comments on %2$s',

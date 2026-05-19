@@ -5,7 +5,7 @@ global $aemi_search_form_id;
 if ( ! isset( $aemi_search_form_id ) ) {
 	$aemi_search_form_id = 0;
 } else {
-	$aemi_search_form_id += 1;
+	++$aemi_search_form_id;
 }
 
 $aemi_search_input_id = 'search-input-' . (int) $aemi_search_form_id;

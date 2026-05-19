@@ -344,7 +344,8 @@ if ( ! function_exists( 'aemi_customizer_controls__post_types' ) ) {
 
 			$array_of_metas = array();
 
-			foreach ( @get_object_taxonomies( $post_type_object, 'objects' ) as $taxonomy ) {
+			$taxonomies = $post_type_object ? get_object_taxonomies( $post_type_object, 'objects' ) : array();
+			foreach ( $taxonomies as $taxonomy ) {
 				$array_of_metas[] = $taxonomy;
 			}
 			foreach ( $default_metas as $meta ) {

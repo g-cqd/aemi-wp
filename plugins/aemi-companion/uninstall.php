@@ -53,26 +53,26 @@ $aemi_companion_post_meta_keys = array(
 );
 
 // Strip per-theme mods. Stored as `theme_mods_<theme-stylesheet>`.
-$themes = wp_get_themes();
-foreach ( array_keys( $themes ) as $theme_slug ) {
-	$option_key = 'theme_mods_' . $theme_slug;
-	$mods       = get_option( $option_key );
-	if ( ! is_array( $mods ) ) {
+$aemi_companion_themes = wp_get_themes();
+foreach ( array_keys( $aemi_companion_themes ) as $aemi_companion_theme_slug ) {
+	$aemi_companion_option_key = 'theme_mods_' . $aemi_companion_theme_slug;
+	$aemi_companion_mods       = get_option( $aemi_companion_option_key );
+	if ( ! is_array( $aemi_companion_mods ) ) {
 		continue;
 	}
-	$dirty = false;
-	foreach ( $aemi_companion_theme_mods as $mod_key ) {
-		if ( array_key_exists( $mod_key, $mods ) ) {
-			unset( $mods[ $mod_key ] );
-			$dirty = true;
+	$aemi_companion_dirty = false;
+	foreach ( $aemi_companion_theme_mods as $aemi_companion_mod_key ) {
+		if ( array_key_exists( $aemi_companion_mod_key, $aemi_companion_mods ) ) {
+			unset( $aemi_companion_mods[ $aemi_companion_mod_key ] );
+			$aemi_companion_dirty = true;
 		}
 	}
-	if ( $dirty ) {
-		update_option( $option_key, $mods );
+	if ( $aemi_companion_dirty ) {
+		update_option( $aemi_companion_option_key, $aemi_companion_mods );
 	}
 }
 
 // Strip per-post meta.
-foreach ( $aemi_companion_post_meta_keys as $meta_key ) {
-	delete_metadata( 'post', 0, $meta_key, '', true );
+foreach ( $aemi_companion_post_meta_keys as $aemi_companion_meta_key ) {
+	delete_metadata( 'post', 0, $aemi_companion_meta_key, '', true );
 }

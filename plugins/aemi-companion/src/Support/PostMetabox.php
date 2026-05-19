@@ -100,6 +100,7 @@ abstract class PostMetabox {
 				continue;
 			}
 
+			// phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized below per field type.
 			$raw  = wp_unslash( (string) $_POST[ $field ] );
 			$type = $spec['type'] ?? 'text';
 

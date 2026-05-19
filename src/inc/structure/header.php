@@ -28,7 +28,7 @@ if ( ! function_exists( 'aemi_theme_switcher' ) ) {
 if ( ! function_exists( 'aemi_overlay_menu' ) ) {
 	function aemi_overlay_menu() {
 
-		$scheme_selector  = is_enabled( 'aemi_color_scheme_user', 0 );
+		$scheme_selector  = aemi_is_enabled( 'aemi_color_scheme_user', 0 );
 		$has_overlay_menu = has_nav_menu( 'overlay-menu' );
 		$sidebar_id       = 'overlay-widget-area';
 		$total_widgets    = wp_get_sidebars_widgets();
@@ -75,7 +75,7 @@ if ( ! function_exists( 'aemi_header_branding' ) ) {
 		$has_dark_scheme_logo  = isset( $dark_scheme_logo ) && $dark_scheme_logo !== '';
 
 		$color_scheme     = get_theme_mod( 'aemi_color_scheme', 'auto' );
-		$scheme_user_pref = is_enabled( 'aemi_color_scheme_user', 0 );
+		$scheme_user_pref = aemi_is_enabled( 'aemi_color_scheme_user', 0 );
 
 		$lazy_load = $scheme_user_pref || $color_scheme === 'auto';
 
@@ -99,7 +99,7 @@ if ( ! function_exists( 'aemi_header_branding' ) ) {
 		$front_page = is_front_page();
 
 		$custom_title            = get_theme_mod( 'aemi_homepage_header_custom_title', '' ) !== '';
-		$homepage_header_enabled = is_enabled( 'aemi_homepage_header', 0 );
+		$homepage_header_enabled = aemi_is_enabled( 'aemi_homepage_header', 0 );
 
 		/**
 		 * Single H1 per page rule (A11-13).
@@ -220,7 +220,7 @@ if ( ! function_exists( 'aemi_header_branding' ) ) {
 
 if ( ! function_exists( 'aemi_header_search' ) ) {
 	function aemi_header_search() {
-		if ( is_enabled( 'aemi_search_button_display', 1 ) ) {
+		if ( aemi_is_enabled( 'aemi_search_button_display', 1 ) ) {
 			?>
 			<button id="search-toggle" type="button" aria-expanded="false" aria-controls="search-wrapper" aria-label="<?php echo esc_attr__( 'Search', 'aemi' ); ?>" class="no-style toggle" data-target="search-wrapper">
 				<span class="search-icon" aria-hidden="true"></span>

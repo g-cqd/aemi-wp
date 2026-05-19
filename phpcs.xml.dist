@@ -108,6 +108,29 @@
     </rule>
 
     <!--
+        Top-level theme template files (header.php, footer.php, comments.php,
+        and the loop / content partials under inc/parts and inc/structure)
+        are loaded directly by WP via get_template_part() and the template
+        hierarchy. WPCS treats their top-of-file variables as "globals" — but
+        in practice each render is its own scope, and renaming to $aemi_*
+        every single $classes/$comment_count/etc. for hundreds of template
+        helpers across the WP ecosystem is unergonomic.
+
+        Restrict the NonPrefixedVariableFound sniff to non-template code
+        (functions/, customizer/, jetpack/) and the plugin proper.
+    -->
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+        <exclude-pattern>src/*.php</exclude-pattern>
+        <exclude-pattern>src/inc/parts/*</exclude-pattern>
+        <exclude-pattern>src/inc/structure/*</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound">
+        <exclude-pattern>src/*.php</exclude-pattern>
+        <exclude-pattern>src/inc/parts/*</exclude-pattern>
+        <exclude-pattern>src/inc/structure/*</exclude-pattern>
+    </rule>
+
+    <!--
         The Companion plugin follows PSR-4 conventions (PascalCase classes,
         camelCase methods, namespaced files). These two WordPress sniffs
         are at odds with the PSR-4 standard and modern PHP 8.2 idioms.

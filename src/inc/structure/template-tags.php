@@ -1,27 +1,5 @@
 <?php
 
-
-/*
-'function aemi_html_tag_schema()
-{
-	$schema     = 'http://schema.org/';
-	$type       = 'WebPage';
-	if ( is_singular( 'post' ) )
-	{
-		$type   = 'Article';
-	}
-	else if ( is_author() )
-	{
-		$type   = 'ProfilePage';
-	}
-	else if ( is_search() )
-	{
-		$type   = 'SearchResultsPage';
-	}
-	echo 'itemscope="itemscope" itemtype="' . esc_attr( $schema ) . esc_attr( $type ) . '"';
-}*/
-
-
 if ( ! function_exists( 'aemi_type' ) ) {
 	function aemi_type( $string ) {
 		return 'aemi_type_' . get_post_type() . '_' . $string;
@@ -53,7 +31,7 @@ if ( ! function_exists( 'aemi_post_thumbnail' ) ) {
 
 if ( ! function_exists( 'aemi_featured_image' ) ) {
 	function aemi_featured_image() {
-		$single_attachment = is_enabled( 'aemi_post_single_attachment', 1 );
+		$single_attachment = aemi_is_enabled( 'aemi_post_single_attachment', 1 );
 		$no_img            = get_theme_mod( 'aemi_post_layout', 'cover' ) === 'no_img';
 		if ( has_post_thumbnail() && ( ( is_singular() && $single_attachment ) || ! $no_img ) ) {
 			?><div class="post-attachment">
@@ -208,7 +186,7 @@ if ( ! function_exists( 'aemi_sticky_badge' ) ) {
 			$sticky_single = $sticky_mod === 'single';
 			$sticky_loop   = $sticky_mod === 'loop';
 			$sticky_none   = $sticky_mod === 'none';
-			if ( $is_sticky && ! $sticky_none && ( $sticky_both || ( $singular && $sticky_single || ! $singular && $sticky_loop ) ) ) {
+			if ( $is_sticky && ! $sticky_none && ( $sticky_both || ( ( $singular && $sticky_single ) || ( ! $singular && $sticky_loop ) ) ) ) {
 				return true;
 			}
 		}
@@ -257,7 +235,7 @@ if ( ! function_exists( 'aemi_meta_header' ) ) {
 			}
 			if ( $excerpt ) {
 				?>
-				<p class="meta-excerpt"><?php echo get_the_excerpt(); ?></p>
+				<p class="meta-excerpt"><?php echo esc_html( get_the_excerpt() ); ?></p>
 				<?php
 			}
 			if ( $categories ) {

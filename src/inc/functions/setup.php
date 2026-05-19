@@ -71,13 +71,7 @@ if ( ! function_exists( 'aemi_setup' ) ) {
 		 */
 
 		add_theme_support( 'editor-styles' );
-		// add_theme_support( 'dark-editor-style' );
 		add_editor_style( array( 'assets/editor-style.css' ) );
-
-		// add_theme_support( 'disable-custom-font-sizes' );
-		// add_theme_support( 'disable-custom-colors' );
-		// add_theme_support( 'disable-custom-gradients' );
-		// remove_theme_support( 'core-block-patterns' );
 
 		add_theme_support(
 			'custom-background',
@@ -212,13 +206,13 @@ if ( ! function_exists( 'aemi_custom_comment_fields_order' ) ) {
 	}
 }
 
-if ( ! function_exists( 'is_enabled' ) ) {
-	function is_enabled( $mod, $default ) {
+if ( ! function_exists( 'aemi_is_enabled' ) ) {
+	function aemi_is_enabled( $mod, $default ) {
 		return get_theme_mod( $mod, $default ) === 1;
 	}
 }
-if ( ! function_exists( 'is_disabled' ) ) {
-	function is_disabled( $mod, $default ) {
+if ( ! function_exists( 'aemi_is_disabled' ) ) {
+	function aemi_is_disabled( $mod, $default ) {
 		return get_theme_mod( $mod, $default ) === 0;
 	}
 }

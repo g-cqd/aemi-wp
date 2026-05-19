@@ -7,7 +7,8 @@
 			if ( is_home() && current_user_can( 'publish_posts' ) ) {
 				printf(
 					wp_kses(
-						__( 'Ready to publish your first post? <a href="%1$s">Get started here</a>.', 'aemi' ),
+						/* translators: %s: URL of the "Add new post" admin screen. */
+						__( 'Ready to publish your first post? <a href="%s">Get started here</a>.', 'aemi' ),
 						array( 'a' => array( 'href' => array() ) )
 					),
 					esc_url( admin_url( 'post-new.php' ) )

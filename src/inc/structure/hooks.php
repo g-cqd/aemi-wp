@@ -87,6 +87,6 @@ add_filter( 'comment_text', 'aemi_filter_comment_text' );
 add_filter( 'get_the_archive_title', 'aemi_get_the_archive_title' );
 
 
-if ( is_enabled( 'aemi_loop_cat_filtering', 0 ) || is_enabled( 'aemi_loop_add_types', 0 ) ) {
+if ( aemi_is_enabled( 'aemi_loop_cat_filtering', 0 ) || aemi_is_enabled( 'aemi_loop_add_types', 0 ) ) {
 	add_action( 'pre_get_posts', 'aemi_loop_filtering' );
 }

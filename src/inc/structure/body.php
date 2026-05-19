@@ -6,7 +6,7 @@ if ( ! function_exists( 'aemi_body_classes' ) ) {
 		// Color Scheme Preferences
 		$classes[] = 'color-scheme-' . get_theme_mod( 'aemi_color_scheme', 'auto' );
 
-		if ( is_enabled( 'aemi_homepage_header', 0 ) ) {
+		if ( aemi_is_enabled( 'aemi_homepage_header', 0 ) ) {
 			$classes[] = 'homepage-custom-header';
 		}
 
@@ -20,7 +20,7 @@ if ( ! function_exists( 'aemi_body_classes' ) ) {
 
 		if ( in_array( $stickyness, array( 'top', 'adaptative' ), true ) ) {
 			$classes[] = 'header-' . $stickyness;
-			$auto_hide = is_enabled( 'aemi_header_autohiding', 1 );
+			$auto_hide = aemi_is_enabled( 'aemi_header_autohiding', 1 );
 			if ( $auto_hide ) {
 				$classes[] = 'header-auto-hide';
 			}

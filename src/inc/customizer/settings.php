@@ -92,13 +92,13 @@ if ( ! function_exists( 'aemi_customizer_settings__content_loop' ) ) {
 		$cat_ids = array();
 
 		foreach ( $categories as $cat ) {
-			$cat_IDs[] = $cat->cat_ID;
+			$cat_ids[] = $cat->cat_ID;
 		}
 
 		$wp_customize->add_setting(
 			'aemi_loop_cat_filters',
 			array(
-				'default'           => $cat_IDs,
+				'default'           => $cat_ids,
 				'sanitize_callback' => 'aemi_sanitize_checkbox_multiple',
 			)
 		);
@@ -257,7 +257,8 @@ if ( ! function_exists( 'aemi_customizer_settings__post_types' ) ) {
 
 			$array_of_metas = array();
 
-			foreach ( @get_object_taxonomies( $post_type_object, 'objects' ) as $taxonomy ) {
+			$taxonomies = $post_type_object ? get_object_taxonomies( $post_type_object, 'objects' ) : array();
+			foreach ( $taxonomies as $taxonomy ) {
 				$array_of_metas[] = $taxonomy;
 			}
 

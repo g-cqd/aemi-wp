@@ -2,7 +2,7 @@
 
 if ( ! function_exists( 'aemi_homepage_header' ) ) {
 	function aemi_homepage_header() {
-		$mod = is_enabled( 'aemi_homepage_header', 0 );
+		$mod = aemi_is_enabled( 'aemi_homepage_header', 0 );
 		if ( $mod && ( is_home() || is_front_page() ) ) {
 			$title = get_theme_mod( 'aemi_homepage_header_custom_title', '' );
 			if ( $title === '' ) {

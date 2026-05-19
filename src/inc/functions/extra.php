@@ -182,7 +182,7 @@ if ( ! function_exists( 'aemi_get_meta_desc' ) ) {
 				}
 				break;
 			default:
-				if ( is_enabled( 'aemi_add_meta_tags', 0 ) ) {
+				if ( aemi_is_enabled( 'aemi_add_meta_tags', 0 ) ) {
 					$meta_desc = wp_trim_words( get_post_meta( $wp_post->ID, 'aemi_meta_desc', true ), 25, '...' );
 				}
 				break;

@@ -215,7 +215,8 @@ final class OpenGraph extends PostMetabox {
 
 	private function canonicalUrl(): string {
 		// S-20 fix: do not reflect raw $wp->request. Use a canonical URL.
-		if ( is_singular() && ( $id = get_queried_object_id() ) > 0 ) {
+		$id = get_queried_object_id();
+		if ( is_singular() && $id > 0 ) {
 			$permalink = get_permalink( $id );
 			if ( is_string( $permalink ) && $permalink !== '' ) {
 				return $permalink;
