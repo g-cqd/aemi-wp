@@ -1,120 +1,5 @@
 <?php
 
-if (!function_exists('aemi_async_scripts'))
-{
-	function aemi_async_scripts($scripts_tag)
-	{
-		global $async_scripts;
-		if (!isset($async_scripts))
-		{
-			$async_scripts = [];
-		}
-		foreach ($scripts_tag as $script)
-		{
-			$async_scripts[] = $script;
-		}
-	}
-}
-
-
-if (!function_exists('aemi_async_scripts_filter'))
-{
-	function aemi_async_scripts_filter($tag, $handle)
-	{
-		global $async_scripts;
-
-		if (!isset($async_scripts))
-		{
-			$async_scripts = [];
-		}
-
-		foreach ($async_scripts as $script)
-		{
-			if ($script === $handle)
-			{
-				return str_replace(' src', ' async src', $tag);
-			}
-		}
-		return $tag;
-	}
-}
-
-if (!function_exists('aemi_defer_scripts'))
-{
-	function aemi_defer_scripts($scripts_tag)
-	{
-		global $defer_scripts;
-		if (!isset($defer_scripts))
-		{
-			$defer_scripts = [];
-		}
-		foreach ($scripts_tag as $script)
-		{
-			$defer_scripts[] = $script;
-		}
-	}
-}
-
-
-if (!function_exists('aemi_defer_scripts_filter'))
-{
-	function aemi_defer_scripts_filter($tag, $handle)
-	{
-		global $defer_scripts;
-		if (!isset($defer_scripts))
-		{
-			$defer_scripts = [];
-		}
-		foreach ($defer_scripts as $script)
-		{
-			if ($script === $handle)
-			{
-				return str_replace(' src', ' defer src', $tag);
-			}
-		}
-		return $tag;
-	}
-}
-
-
-if (!function_exists('aemi_module_scripts'))
-{
-	function aemi_module_scripts($scripts_tag)
-	{
-		global $module_scripts;
-		if (!isset($module_scripts))
-		{
-			$module_scripts = [];
-		}
-		foreach ($scripts_tag as $script)
-		{
-			$module_scripts[] = $script;
-		}
-	}
-}
-
-
-if (!function_exists('aemi_module_scripts_filter'))
-{
-	function aemi_module_scripts_filter($tag, $handle)
-	{
-		global $module_scripts;
-		if (!isset($module_scripts))
-		{
-			$module_scripts = [];
-		}
-		foreach ($module_scripts as $script)
-		{
-			if ($script === $handle)
-			{
-				return str_replace('script ', 'script type="module" ', $tag);
-			}
-		}
-		return $tag;
-	}
-}
-
-
 if (!function_exists('aemi_scripts'))
 {
 	function aemi_scripts()
@@ -140,9 +25,33 @@ if (!function_exists('aemi_scripts'))
 		wp_enqueue_style( 'aemi-block-overrides' );
 		/**
          * Register Aemi Script
+         *
+         * WordPress 6.3+ supports the native $args array on the 5th
+         * parameter, replacing the bespoke async/defer/module filter
+         * chain that used to live above. We pin in_footer = true so the
+         * <script> tag is emitted just before </body>, and strategy =
+         * defer so it executes after parsing without blocking it.
          */
-		wp_register_script( 'aemi-script-debug', get_template_directory_uri() . '/assets/js/aemi.js', false, false, false );
-		wp_register_script( 'aemi-script', get_template_directory_uri() . '/assets/js/aemi.min.js', false, false, false );
+		wp_register_script(
+			'aemi-script-debug',
+			get_template_directory_uri() . '/assets/js/aemi.js',
+			[],
+			$aemi_version,
+			[
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			]
+		);
+		wp_register_script(
+			'aemi-script',
+			get_template_directory_uri() . '/assets/js/aemi.min.js',
+			[],
+			$aemi_version,
+			[
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			]
+		);
         /**
          * Enqueue Styles and Scripts depending on debug mode
          */
@@ -155,8 +64,6 @@ if (!function_exists('aemi_scripts'))
              * Enqueue Scripts
              */
             wp_enqueue_script( 'aemi-script-debug' );
-            aemi_defer_scripts( ['aemi-script-debug'] );
-            aemi_module_scripts( ['aemi-script-debug'] );
         }
         else {
             /**
@@ -167,11 +74,12 @@ if (!function_exists('aemi_scripts'))
              * Enqueue Scripts
              */
             wp_enqueue_script( 'aemi-script' );
-            aemi_defer_scripts( ['aemi-script' ]);
-            aemi_module_scripts( ['aemi-script' ]);
         }
 		/**
-         * Add Comment Script if necessary
+         * Add Comment Script if necessary.
+         *
+         * WordPress core already registers comment-reply with a deferred
+         * strategy and footer placement; we simply enqueue it.
          */
 		if (
 			is_enabled('aemi_display_comments',1) &&
@@ -191,4 +99,3 @@ if (!function_exists('aemi_gutenberg_editor_style'))
 		wp_enqueue_style( 'aemi-gutenberg-style', get_template_directory_uri() . '/assets/css/admin/gutenberg.style.css' );
 	}
 }
-
