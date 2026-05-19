@@ -106,12 +106,23 @@ if (!function_exists('aemi_header_branding'))
 		$front_page = is_front_page();
 
 		$custom_title = get_theme_mod('aemi_homepage_header_custom_title','') != '';
+		$homepage_header_enabled = is_enabled('aemi_homepage_header', 0);
+
+		/**
+		 * Single H1 per page rule (A11-13).
+		 *
+		 * The site title only acts as the page H1 on the home/front view when
+		 * no other element will emit one. As soon as the homepage header
+		 * (home.php) is enabled, it owns the H1 - the site title becomes a
+		 * decorative <strong> so we never ship two H1s on the same view.
+		 */
+		$is_canonical_h1 = ( $home || $front_page ) && ! $custom_title && ! $homepage_header_enabled;
 
 		printf(
 			'<%1$s id="site-title" class="site-title%2$s %3$s">%4$s</%1$s>',
-			$home && !$custom_title ? 'h1' : 'strong',
+			$is_canonical_h1 ? 'h1' : 'strong',
 			$has_logo ? ' screen-reader-text' : '',
-			$home ? '' : 'h1',
+			$is_canonical_h1 ? '' : 'h1',
 			esc_html(get_bloginfo('name'))
 		);
 

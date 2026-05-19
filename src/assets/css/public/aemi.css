@@ -587,7 +587,9 @@ body:not(.header-hidden) #site-progress-bar {
 
 #navigation-toggle,
 #search-toggle {
-	flex: 0 0 2.5rem;
+	flex: 0 0 2.75rem;
+	height: 2.75rem;
+	width: 2.75rem;
 }
 
 #header-menu + #navigation-toggle {
@@ -599,12 +601,12 @@ body:not(.header-hidden) #site-progress-bar {
 	border: 0;
 	cursor: pointer;
 	display: block;
-	flex: 0 0 2.5rem;
-	height: 2.5rem;
+	flex: 0 0 2.75rem;
+	height: 2.75rem;
 	margin: 0;
 	padding: 0;
 	position: relative;
-	width: 2.5rem;
+	width: 2.75rem;
 }
 
 #navigation-toggle::before {

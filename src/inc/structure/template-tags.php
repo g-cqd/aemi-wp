@@ -103,23 +103,25 @@ if (!function_exists('aemi_info_dates'))
 			if ($upt)
 			{
 				printf(
-					'<div class="post-date">%1$s%3$s • %2$s</div>',
+					'<div class="post-date">%1$s<time datetime="%4$s">%3$s</time> • <time datetime="%5$s">%2$s</time></div>',
 					sprintf(
 						'<span class="screen-reader-text">%s</span> ',
 						esc_html__('Published on', 'aemi')
 					),
 					sprintf(
 						'%1$s %2$s',
-						esc_attr__('Updated on', 'aemi'),
-						esc_attr(get_the_modified_time('j F Y - g:i a'))
+						esc_html__('Updated on', 'aemi'),
+						esc_html(get_the_modified_time('j F Y - g:i a'))
 					),
-					esc_html(get_the_date('j F Y'))
+					esc_html(get_the_date('j F Y')),
+					esc_attr(get_the_date('c')),
+					esc_attr(get_the_modified_date('c'))
 				);
 			}
 			else
 			{
 				printf(
-					'<div class="post-date" title="%2$s">%1$s%3$s</div>',
+					'<div class="post-date">%1$s<time datetime="%4$s" title="%2$s">%3$s</time></div>',
 					sprintf(
 						'<span class="screen-reader-text">%s</span> ',
 						esc_html__('Published on', 'aemi')
@@ -129,24 +131,27 @@ if (!function_exists('aemi_info_dates'))
 						esc_attr__('Updated on', 'aemi'),
 						esc_attr(get_the_modified_time('j F Y - g:i a'))
 					),
-					esc_html(get_the_date('j F Y'))
+					esc_html(get_the_date('j F Y')),
+					esc_attr(get_the_date('c'))
 				);
 			}
 		}
 		else if ($upt)
 		{
 			printf(
-				'<div class="post-date">%1$s%2$s</div>',
+				'<div class="post-date">%1$s<time datetime="%3$s">%2$s</time></div>',
 				sprintf(
-					'<span class="screen-reader-text">%1$s %2$s • </span> ',
+					'<span class="screen-reader-text">%1$s <time datetime="%3$s">%2$s</time> • </span> ',
 					esc_html__('Published on', 'aemi'),
-					esc_html(get_the_date('j F Y'))
+					esc_html(get_the_date('j F Y')),
+					esc_attr(get_the_date('c'))
 				),
 				sprintf(
 					'%1$s %2$s',
-					esc_attr__('Updated on', 'aemi'),
-					esc_attr(get_the_modified_time('j F Y - g:i a'))
-				)
+					esc_html__('Updated on', 'aemi'),
+					esc_html(get_the_modified_time('j F Y - g:i a'))
+				),
+				esc_attr(get_the_modified_date('c'))
 			);
 		}
 	}
@@ -267,9 +272,9 @@ if (!function_exists('aemi_meta_header'))
 			if ($categories)
 			{
 				?><div class="meta-categories meta-item">
-					<div class="meta-item-title">
+					<h2 class="meta-item-title h2">
 						<?php echo esc_html__( 'Categories', 'aemi' ) ?>
-					</div>
+					</h2>
 					<div class="meta-item-list">
 						<span class="meta-item-list-item button">
 							<?php the_category( '</span><span class="meta-item-list-item button"> ' ); ?>
@@ -331,9 +336,9 @@ if (!function_exists('aemi_meta_header'))
 							if ($meta === 'post_tag')
 							{
 								?><div class="meta-tags meta-item">
-									<div class="meta-item-title h2">
+									<h2 class="meta-item-title h2">
 										<?php echo esc_html__( 'Tags', 'aemi' ) ?>
-									</div>
+									</h2>
 									<div class="meta-item-list">
 										<span class="meta-item-list-item button">
 											<?php the_tags( '', '</span><span class="meta-item-list-item button">', '' ); ?>
@@ -344,16 +349,16 @@ if (!function_exists('aemi_meta_header'))
 								else if ($meta !== 'category' && $meta !== 'post_format')
 								{
 									?><div class="custom-post-type-taxonomy=<?php echo esc_attr( $meta ) ?> meta-item">
-										<div class="meta-item-title h2">
+										<h2 class="meta-item-title h2">
 											<?php echo esc_html( $meta ) ?>
-										</div>
+										</h2>
 										<div class="meta-item-list">
 											<span class="meta-item-list-item button">
 												<?php the_terms( $post->ID, $meta, '', '</span><span class="meta-item-list-item button">', '' ); ?>
 											</span>
 										</div>
 										</div><?php
-										
+
 									}
 								}
 							}

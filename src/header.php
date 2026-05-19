@@ -16,6 +16,7 @@ $custom_background_color = get_background_color();
 ?>
     <body <?php body_class(); ?><?php if ($custom_background_color !== '') { printf(' style="background-color:%s;"', esc_attr($custom_background_color)); } ?>>
         <?php wp_body_open(); ?>
+        <div id="aemi-status" class="screen-reader-text" aria-live="polite" aria-atomic="true"></div>
         <?php do_action('aemi_header_before'); ?>
         <header id="site-header"<?php echo is_singular() && has_post_thumbnail() ? ' class="color-scheme-dark"' : '' ?>>
             <?php

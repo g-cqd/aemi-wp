@@ -44,12 +44,15 @@ catch ( _ ) {
             aemi.get( 'csh-sel' ).addEventListener( 'input', async () => {
                 if ( aemi.get( 'csh-light' ).checked ) {
                     ColorScheme.change( 'light', true );
+                    announce( 'Light scheme activated' );
                 }
                 else if ( aemi.get( 'csh-dark' ).checked ) {
                     ColorScheme.change( 'dark', true );
+                    announce( 'Dark scheme activated' );
                 }
                 else if ( aemi.get( 'csh-auto' ).checked ) {
                     ColorScheme.change( 'auto', true );
+                    announce( 'Auto scheme activated' );
                 }
             } );
         }

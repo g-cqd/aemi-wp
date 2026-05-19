@@ -18,7 +18,7 @@ if (have_comments())
         $comment_count = count($comments_by_type['comment'])
         
         ?><div id="comments-section" class="reaction-section">
-            <h3 class="comments-title h1"><?php echo sprintf(
+            <h2 class="comments-title h1"><?php echo sprintf(
                 esc_html(
                     _nx(
                         'One Comment',
@@ -32,7 +32,7 @@ if (have_comments())
                 '<span>' . esc_html(get_the_title()) . '</span>'
             );
 
-            ?></h3><?php
+            ?></h2><?php
 
             if (get_comment_pages_count() > 1)
             {
@@ -55,7 +55,7 @@ if (have_comments())
     if (count($comments_by_type['trackback']) > 0)
     {
         ?><div id="trackbacks-section" class="reaction-section">
-            <h3 id="trackbacks-title" class="h1">Trackbacks</h3>
+            <h2 id="trackbacks-title" class="h1"><?php echo esc_html__( 'Trackbacks', 'aemi' ) ?></h2>
             <ul class="trackbacks-list"><?php wp_list_comments('type=trackback'); ?></ul>
         </div><?php
     }
@@ -63,7 +63,7 @@ if (have_comments())
     if (count($comments_by_type['pingback']) > 0)
     {
         ?><div id="pingbacks-section" class="reaction-section">
-            <h3 id="pingbacks-title" class="h1">Pingbacks</h3>
+            <h2 id="pingbacks-title" class="h1"><?php echo esc_html__( 'Pingbacks', 'aemi' ) ?></h2>
             <ul class="pingbacks-list"><?php wp_list_comments('type=pingback'); ?></ul>
         </div><?php
     }
