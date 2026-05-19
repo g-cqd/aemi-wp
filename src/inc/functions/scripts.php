@@ -6,8 +6,8 @@ if ( ! function_exists( 'aemi_scripts' ) ) {
 		/**
 		 * Register Styles
 		 */
-		wp_register_style( 'aemi-style-debug', get_template_directory_uri() . '/assets/css/style.css' );
-		wp_register_style( 'aemi-style', get_template_directory_uri() . '/assets/css/style.min.css' );
+		wp_register_style( 'aemi-style-debug', get_template_directory_uri() . '/assets/css/style.css', array(), $aemi_version );
+		wp_register_style( 'aemi-style', get_template_directory_uri() . '/assets/css/style.min.css', array(), $aemi_version );
 		/**
 		 * Register block overrides — loaded AFTER wp-block-library so the
 		 * core block stylesheet remains the baseline and the theme only
@@ -90,7 +90,8 @@ if ( ! function_exists( 'aemi_scripts' ) ) {
 
 if ( ! function_exists( 'aemi_gutenberg_editor_style' ) ) {
 	function aemi_gutenberg_editor_style() {
-		wp_enqueue_style( 'aemi-gutenberg-style', get_template_directory_uri() . '/assets/css/admin/gutenberg.style.css' );
+		global $aemi_version;
+		wp_enqueue_style( 'aemi-gutenberg-style', get_template_directory_uri() . '/assets/css/admin/gutenberg.style.css', array(), $aemi_version );
 	}
 }
 

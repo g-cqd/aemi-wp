@@ -10,10 +10,18 @@ class Aemi_Checkbox_Multiple extends WP_Customize_Control {
 	public $type = 'checkbox-multiple';
 
 	public function enqueue() {
+		global $aemi_version;
 		if ( ! wp_script_is( 'aemi-checkbox-multiple', 'enqueue' ) ) {
-			wp_enqueue_script( 'aemi-checkbox-multiple', trailingslashit( get_template_directory_uri() ) . 'inc/customizer/custom-controls/js/checkbox-multiple.js', array( 'jquery' ) );
-
-			aemi_defer_scripts( array( 'aemi-checkbox-multiple' ) );
+			wp_enqueue_script(
+				'aemi-checkbox-multiple',
+				trailingslashit( get_template_directory_uri() ) . 'inc/customizer/custom-controls/js/checkbox-multiple.js',
+				array( 'jquery' ),
+				$aemi_version,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
 		}
 	}
 
@@ -38,7 +46,7 @@ class Aemi_Checkbox_Multiple extends WP_Customize_Control {
 
 				<li>
 					<label>
-						<input type="checkbox" value="<?php echo esc_attr( $value ); ?>" <?php checked( in_array( $value, $multi_values ) ); ?> />
+						<input type="checkbox" value="<?php echo esc_attr( $value ); ?>" <?php checked( in_array( $value, $multi_values, true ) ); ?> />
 						<?php echo esc_html( $label ); ?>
 					</label>
 				</li>

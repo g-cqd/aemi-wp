@@ -357,7 +357,7 @@ if ( ! function_exists( 'aemi_customizer_controls__post_types' ) ) {
 
 				$setting = aemi_setting( $p_name, $m_name );
 
-				if ( in_array( $m_name, array( 'author', 'published_date', 'updated_date' ) ) ) {
+				if ( in_array( $m_name, array( 'author', 'published_date', 'updated_date' ), true ) ) {
 					$wp_customize->add_control(
 						new Aemi_Dropdown_Options(
 							$wp_customize,

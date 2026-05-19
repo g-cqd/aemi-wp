@@ -55,7 +55,7 @@ if ( ! function_exists( 'aemi_featured_image' ) ) {
 	function aemi_featured_image() {
 		$single_attachment = is_enabled( 'aemi_post_single_attachment', 1 );
 		$no_img            = get_theme_mod( 'aemi_post_layout', 'cover' ) === 'no_img';
-		if ( has_post_thumbnail() && ( is_singular() && $single_attachment || ! $no_img ) ) {
+		if ( has_post_thumbnail() && ( ( is_singular() && $single_attachment ) || ! $no_img ) ) {
 			?><div class="post-attachment">
 			<?php
 			if ( ! is_singular() ) {
@@ -105,9 +105,9 @@ if ( ! function_exists( 'aemi_info_dates' ) ) {
 		$upt_single = $upt_mod === 'single';
 		$upt_loop   = $upt_mod === 'loop';
 
-		$pub = ! $pub_none && ( $pub_both || ( $singular && $pub_single || ! $singular && $pub_loop ) );
+		$pub = ! $pub_none && ( $pub_both || ( ( $singular && $pub_single ) || ( ! $singular && $pub_loop ) ) );
 
-		$upt = ! $upt_none && ( $upt_both || ( $singular && $upt_single || ! $singular && $upt_loop ) );
+		$upt = ! $upt_none && ( $upt_both || ( ( $singular && $upt_single ) || ( ! $singular && $upt_loop ) ) );
 
 		if ( $pub ) {
 			if ( $upt ) {
@@ -226,7 +226,7 @@ if ( ! function_exists( 'aemi_show_excerpt' ) ) {
 				$excerpt_sticky     = $excerpt_mod === 'sticky_only';
 				$excerpt_non_sticky = $excerpt_mod === 'non_sticky_only';
 				$excerpt_none       = $excerpt_mod === 'none';
-				if ( ! $excerpt_none && ( $excerpt_both || ( $is_sticky && $excerpt_sticky || ! $is_sticky && $excerpt_non_sticky ) ) ) {
+				if ( ! $excerpt_none && ( $excerpt_both || ( ( $is_sticky && $excerpt_sticky ) || ( ! $is_sticky && $excerpt_non_sticky ) ) ) ) {
 					return true;
 				}
 			} elseif ( get_theme_mod( aemi_type( 'show_excerpt' ), 0 ) ) {

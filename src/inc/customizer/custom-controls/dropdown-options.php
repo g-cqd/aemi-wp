@@ -10,10 +10,18 @@ class Aemi_Dropdown_Options extends WP_Customize_Control {
 	public $type = 'dropdown-options';
 
 	public function enqueue() {
+		global $aemi_version;
 		if ( ! wp_script_is( 'aemi-dropdown-options', 'enqueue' ) ) {
-			wp_enqueue_script( 'aemi-dropdown-options', trailingslashit( get_template_directory_uri() ) . 'inc/customizer/custom-controls/js/dropdown-options.js', array( 'jquery' ) );
-
-			aemi_defer_scripts( array( 'aemi-dropdown-options' ) );
+			wp_enqueue_script(
+				'aemi-dropdown-options',
+				trailingslashit( get_template_directory_uri() ) . 'inc/customizer/custom-controls/js/dropdown-options.js',
+				array( 'jquery' ),
+				$aemi_version,
+				array(
+					'in_footer' => true,
+					'strategy'  => 'defer',
+				)
+			);
 		}
 	}
 

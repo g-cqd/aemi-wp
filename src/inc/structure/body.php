@@ -18,7 +18,7 @@ if ( ! function_exists( 'aemi_body_classes' ) ) {
 
 		$stickyness = get_theme_mod( 'aemi_header_stickyness', 'adaptative' );
 
-		if ( in_array( $stickyness, array( 'top', 'adaptative' ) ) ) {
+		if ( in_array( $stickyness, array( 'top', 'adaptative' ), true ) ) {
 			$classes[] = 'header-' . $stickyness;
 			$auto_hide = is_enabled( 'aemi_header_autohiding', 1 );
 			if ( $auto_hide ) {
