@@ -73,11 +73,11 @@ if (!function_exists('aemi_featured_image'))
 					];
 					if (is_sticky())
 					{
-						aemi_post_thumbnail('aemi-mid', $loop_attrs);
+						aemi_post_thumbnail('aemi-medium', $loop_attrs);
 					}
 					else
 					{
-						aemi_post_thumbnail('aemi-small', $loop_attrs);
+						aemi_post_thumbnail('aemi-thumb', $loop_attrs);
 					}
 				}
 			}

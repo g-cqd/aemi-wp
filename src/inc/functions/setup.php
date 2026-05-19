@@ -24,15 +24,21 @@ if (!function_exists('aemi_setup'))
 		add_theme_support('automatic-feed-links');
 		add_theme_support('title-tag');
 		add_theme_support('post-thumbnails');
-		// add_image_size('aemi-4k', 4096, 2160, false);
-		// add_image_size('aemi-uhd', 3840, 2160, false);
+		/*
+		 * Image sizes (reduced from 9 to 4 in 3.0 per P1b P-10).
+		 *
+		 *   aemi-large    1920x1200 uncropped — singular LCP hero
+		 *   aemi-medium     768x 512 uncropped — sticky / loop card
+		 *   aemi-thumb      320x 240 cropped   — small grid / search hit
+		 *   aemi-logo        92x 276 uncropped — custom-logo derivative
+		 *
+		 * Sites migrating from 2.x will keep their existing derivatives
+		 * on disk until a Regenerate Thumbnails pass runs; the missing
+		 * sizes simply fall through to the next size in srcset.
+		 */
 		add_image_size('aemi-large', 1920, 1200, false);
-		add_image_size('aemi-fhd', 1920, 1080, false);
-		add_image_size('aemi-hd', 1280, 720, false);
-		add_image_size('aemi-mid', 720, 480, false);
-		add_image_size('aemi-small', 640, 360, false);
-		add_image_size('aemi-tiny', 320, 240, false);
-		add_image_size('aemi-thumb', 300, 300, false);
+		add_image_size('aemi-medium', 768, 512, false);
+		add_image_size('aemi-thumb', 320, 240, true);
 		add_image_size('aemi-logo', 92, 276, false);
 
 		register_nav_menus(
