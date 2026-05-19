@@ -20,16 +20,15 @@ namespace AemiCompanion\Support;
  *
  * @package AemiCompanion
  */
-abstract class PostMetabox
-{
+abstract class PostMetabox {
+
 	protected string $metaboxId;
 	protected string $nonceAction;
 	protected string $nonceField;
 
-	public function register(): void
-	{
-		add_action('add_meta_boxes', [$this, 'registerMetabox']);
-		add_action('save_post', [$this, 'savePost']);
+	public function register(): void {
+		add_action( 'add_meta_boxes', array( $this, 'registerMetabox' ) );
+		add_action( 'save_post', array( $this, 'savePost' ) );
 	}
 
 	abstract public function isEnabled(): bool;
@@ -39,98 +38,92 @@ abstract class PostMetabox
 	/**
 	 * Render the metabox body.
 	 */
-	abstract public function renderMetabox(\WP_Post $post): void;
+	abstract public function renderMetabox( \WP_Post $post ): void;
 
 	/**
 	 * @return array<string, array{type: string, allowed?: array<int|string, mixed>, default?: string}>
 	 */
 	abstract protected function fields(): array;
 
-	public function registerMetabox(): void
-	{
-		if (!$this->isEnabled()) {
+	public function registerMetabox(): void {
+		if ( ! $this->isEnabled() ) {
 			return;
 		}
 
-		foreach (get_post_types(['public' => true]) as $type) {
+		foreach ( get_post_types( array( 'public' => true ) ) as $type ) {
 			add_meta_box(
 				$this->metaboxId,
 				$this->metaboxTitle(),
-				[$this, 'renderMetaboxCallback'],
+				array( $this, 'renderMetaboxCallback' ),
 				$type
 			);
 		}
 	}
 
-	public function renderMetaboxCallback(\WP_Post $post): void
-	{
-		wp_nonce_field($this->nonceAction, $this->nonceField);
-		$this->renderMetabox($post);
+	public function renderMetaboxCallback( \WP_Post $post ): void {
+		wp_nonce_field( $this->nonceAction, $this->nonceField );
+		$this->renderMetabox( $post );
 	}
 
-	public function savePost(int $post_id): void
-	{
-		if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) {
+	public function savePost( int $post_id ): void {
+		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
 		}
 
-		if (!isset($_POST[$this->nonceField])) {
+		if ( ! isset( $_POST[ $this->nonceField ] ) ) {
 			return;
 		}
 
-		$nonce = sanitize_text_field(wp_unslash((string) $_POST[$this->nonceField]));
-		if (!wp_verify_nonce($nonce, $this->nonceAction)) {
+		$nonce = sanitize_text_field( wp_unslash( (string) $_POST[ $this->nonceField ] ) );
+		if ( ! wp_verify_nonce( $nonce, $this->nonceAction ) ) {
 			return;
 		}
 
-		$post_type = isset($_POST['post_type'])
-			? sanitize_key(wp_unslash((string) $_POST['post_type']))
+		$post_type = isset( $_POST['post_type'] )
+			? sanitize_key( wp_unslash( (string) $_POST['post_type'] ) )
 			: '';
 
-		if ($post_type === 'page') {
-			if (!current_user_can('edit_page', $post_id)) {
+		if ( $post_type === 'page' ) {
+			if ( ! current_user_can( 'edit_page', $post_id ) ) {
 				return;
 			}
-		} else {
-			if (!current_user_can('edit_post', $post_id)) {
+		} elseif ( ! current_user_can( 'edit_post', $post_id ) ) {
 				return;
-			}
 		}
 
-		if (is_multisite() && ms_is_switched()) {
+		if ( is_multisite() && ms_is_switched() ) {
 			return;
 		}
 
-		foreach ($this->fields() as $field => $spec) {
-			if (!isset($_POST[$field])) {
+		foreach ( $this->fields() as $field => $spec ) {
+			if ( ! isset( $_POST[ $field ] ) ) {
 				continue;
 			}
 
-			$raw = wp_unslash((string) $_POST[$field]);
+			$raw  = wp_unslash( (string) $_POST[ $field ] );
 			$type = $spec['type'] ?? 'text';
 
-			$value = match ($type) {
-				'url'      => esc_url_raw($raw),
-				'textarea' => sanitize_textarea_field($raw),
-				'enum'     => $this->sanitizeEnum($raw, $spec['allowed'] ?? [], $spec['default'] ?? ''),
-				default    => sanitize_text_field($raw),
+			$value = match ( $type ) {
+				'url'      => esc_url_raw( $raw ),
+				'textarea' => sanitize_textarea_field( $raw ),
+				'enum'     => $this->sanitizeEnum( $raw, $spec['allowed'] ?? array(), $spec['default'] ?? '' ),
+				default    => sanitize_text_field( $raw ),
 			};
 
-			update_post_meta($post_id, $field, $value);
+			update_post_meta( $post_id, $field, $value );
 		}
 	}
 
 	/**
 	 * @param array<int|string, mixed> $allowed
 	 */
-	private function sanitizeEnum(string $value, array $allowed, string $default): string
-	{
-		if ($allowed === []) {
+	private function sanitizeEnum( string $value, array $allowed, string $default ): string {
+		if ( $allowed === array() ) {
 			return $default;
 		}
 
 		// Support both list-style and assoc-array enums.
-		$keys = array_is_list($allowed) ? $allowed : array_keys($allowed);
-		return in_array($value, $keys, true) ? $value : $default;
+		$keys = array_is_list( $allowed ) ? $allowed : array_keys( $allowed );
+		return in_array( $value, $keys, true ) ? $value : $default;
 	}
 }

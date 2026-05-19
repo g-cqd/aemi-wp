@@ -16,69 +16,77 @@ use AemiCompanion\Support\CustomizerSection;
  *
  * @package AemiCompanion
  */
-final class BingSiteVerification
-{
+final class BingSiteVerification {
+
 	public const SETTING_ENABLED = 'aemi_bing_meta_tag';
 	public const SETTING_CONTENT = 'aemi_bing_meta_tag_content';
 
-	public function register(): void
-	{
-		add_action('customize_register', [$this, 'registerCustomizer']);
-		add_action('wp_head', [$this, 'renderMeta'], 5);
+	public function register(): void {
+		add_action( 'customize_register', array( $this, 'registerCustomizer' ) );
+		add_action( 'wp_head', array( $this, 'renderMeta' ), 5 );
 	}
 
-	public function registerCustomizer(\WP_Customize_Manager $wp_customize): void
-	{
-		$wp_customize->add_setting(self::SETTING_ENABLED, [
-			'default'           => 0,
-			'capability'        => 'edit_theme_options',
-			'sanitize_callback' => [CustomizerSection::class, 'sanitizeCheckbox'],
-		]);
+	public function registerCustomizer( \WP_Customize_Manager $wp_customize ): void {
+		$wp_customize->add_setting(
+			self::SETTING_ENABLED,
+			array(
+				'default'           => 0,
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => array( CustomizerSection::class, 'sanitizeCheckbox' ),
+			)
+		);
 
-		$wp_customize->add_control(self::SETTING_ENABLED, [
-			'type'        => 'checkbox',
-			'section'     => CustomizerSection::SECTION_ANALYTICS,
-			'label'       => __('Enable Bing Webmaster verification', 'aemi-companion'),
-		]);
+		$wp_customize->add_control(
+			self::SETTING_ENABLED,
+			array(
+				'type'    => 'checkbox',
+				'section' => CustomizerSection::SECTION_ANALYTICS,
+				'label'   => __( 'Enable Bing Webmaster verification', 'aemi-companion' ),
+			)
+		);
 
-		$wp_customize->add_setting(self::SETTING_CONTENT, [
-			'capability'        => 'edit_theme_options',
-			'sanitize_callback' => [self::class, 'sanitizeContent'],
-		]);
+		$wp_customize->add_setting(
+			self::SETTING_CONTENT,
+			array(
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => array( self::class, 'sanitizeContent' ),
+			)
+		);
 
-		$wp_customize->add_control(self::SETTING_CONTENT, [
-			'type'        => 'text',
-			'section'     => CustomizerSection::SECTION_ANALYTICS,
-			'label'       => __('Bing Verification Token', 'aemi-companion'),
-			'description' => __('The hexadecimal token Bing provides for site ownership verification.', 'aemi-companion'),
-		]);
+		$wp_customize->add_control(
+			self::SETTING_CONTENT,
+			array(
+				'type'        => 'text',
+				'section'     => CustomizerSection::SECTION_ANALYTICS,
+				'label'       => __( 'Bing Verification Token', 'aemi-companion' ),
+				'description' => __( 'The hexadecimal token Bing provides for site ownership verification.', 'aemi-companion' ),
+			)
+		);
 	}
 
-	public static function sanitizeContent(mixed $value): string
-	{
-		$value = is_string($value) ? trim($value) : '';
+	public static function sanitizeContent( mixed $value ): string {
+		$value = is_string( $value ) ? trim( $value ) : '';
 		// Bing tokens are hexadecimal (typically 32 chars). Be permissive
 		// on length, strict on alphabet.
-		if ($value === '' || preg_match('/^[A-F0-9]{16,64}$/i', $value) !== 1) {
+		if ( $value === '' || preg_match( '/^[A-F0-9]{16,64}$/i', $value ) !== 1 ) {
 			return '';
 		}
-		return strtoupper($value);
+		return strtoupper( $value );
 	}
 
-	public function renderMeta(): void
-	{
-		if ((int) get_theme_mod(self::SETTING_ENABLED, 0) !== 1) {
+	public function renderMeta(): void {
+		if ( (int) get_theme_mod( self::SETTING_ENABLED, 0 ) !== 1 ) {
 			return;
 		}
 
-		$content = self::sanitizeContent((string) get_theme_mod(self::SETTING_CONTENT, ''));
-		if ($content === '') {
+		$content = self::sanitizeContent( (string) get_theme_mod( self::SETTING_CONTENT, '' ) );
+		if ( $content === '' ) {
 			return;
 		}
 
 		printf(
 			'<meta name="msvalidate.01" content="%s">' . "\n",
-			esc_attr($content)
+			esc_attr( $content )
 		);
 	}
 }

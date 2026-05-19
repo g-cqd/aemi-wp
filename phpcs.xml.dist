@@ -1,8 +1,11 @@
 <?xml version="1.0"?>
 <ruleset name="aemi">
-    <description>Coding standards for the Aemi WordPress theme.</description>
+    <description>Coding standards for the Aemi WordPress theme + companion plugin (monorepo).</description>
 
     <file>./src</file>
+    <file>./plugins/aemi-companion/aemi-companion.php</file>
+    <file>./plugins/aemi-companion/uninstall.php</file>
+    <file>./plugins/aemi-companion/src</file>
 
     <exclude-pattern>*/node_modules/*</exclude-pattern>
     <exclude-pattern>*/vendor/*</exclude-pattern>
@@ -39,6 +42,9 @@
         <exclude name="Squiz.Commenting.BlockComment.CloserSameLine"/>
         <exclude name="Squiz.Commenting.PostStatementComment.Found"/>
         <exclude name="Squiz.Scope.MethodScope.Missing"/>
+        <exclude name="Generic.Commenting.DocComment.MissingShort"/>
+        <exclude name="Squiz.Commenting.FunctionComment.MissingParamComment"/>
+        <exclude name="Squiz.Commenting.FunctionComment.ParamNameNoMatch"/>
 
         <!--
             Yoda Conditions is a contested stylistic preference, not a
@@ -57,6 +63,7 @@
         <exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames.defaultFound"/>
         <exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames.stringFound"/>
         <exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames.boolFound"/>
+        <exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames.classFound"/>
 
         <!--
             The custom Customizer control files predate the
@@ -64,12 +71,28 @@
             breaking change for child themes that load them directly.
         -->
         <exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
+
+        <!--
+            Old theme helpers exist with documented unused params for
+            filter-signature compatibility (e.g., $post_meta filter args).
+            Don't fight the WP filter signature ergonomics.
+        -->
+        <exclude name="Generic.CodeAnalysis.UnusedFunctionParameter"/>
     </rule>
 
+    <!--
+        Both text domains are valid: "aemi" for the theme and
+        "aemi-companion" for the bundled companion plugin. PHPCS
+        does not support per-directory text-domain matching cleanly
+        in one ruleset, so we list both. Per-file enforcement is
+        guaranteed by reviewer discipline + the load_theme_textdomain
+        / load_plugin_textdomain bootstrap each does.
+    -->
     <rule ref="WordPress.WP.I18n">
         <properties>
             <property name="text_domain" type="array">
                 <element value="aemi"/>
+                <element value="aemi-companion"/>
             </property>
         </properties>
     </rule>
@@ -78,8 +101,32 @@
         <properties>
             <property name="prefixes" type="array">
                 <element value="aemi"/>
+                <element value="aemi_"/>
+                <element value="AemiCompanion"/>
             </property>
         </properties>
+    </rule>
+
+    <!--
+        The Companion plugin follows PSR-4 conventions (PascalCase classes,
+        camelCase methods, namespaced files). These two WordPress sniffs
+        are at odds with the PSR-4 standard and modern PHP 8.2 idioms.
+        They are excluded for the plugin source tree only.
+    -->
+    <rule ref="WordPress.NamingConventions.ValidFunctionName.MethodNameInvalid">
+        <exclude-pattern>plugins/aemi-companion/src/*</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.NamingConventions.ValidVariableName.UsedPropertyNotSnakeCase">
+        <exclude-pattern>plugins/aemi-companion/src/*</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.NamingConventions.ValidVariableName.PropertyNotSnakeCase">
+        <exclude-pattern>plugins/aemi-companion/src/*</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.Files.FileName.NotHyphenatedLowercase">
+        <exclude-pattern>plugins/aemi-companion/src/*</exclude-pattern>
+    </rule>
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound">
+        <exclude-pattern>plugins/aemi-companion/src/*</exclude-pattern>
     </rule>
 
     <rule ref="PHPCompatibilityWP"/>

@@ -29,47 +29,57 @@ use AemiCompanion\Support\CustomizerSection;
  *
  * @package AemiCompanion
  */
-final class HeaderFooterScripts
-{
+final class HeaderFooterScripts {
+
 	public const SETTING_HEADER = 'aemi_header_js_code';
 	public const SETTING_FOOTER = 'aemi_footer_js_code';
 
 	public const HANDLE_HEADER = 'aemi-companion-header-script';
 	public const HANDLE_FOOTER = 'aemi-companion-footer-script';
 
-	public function register(): void
-	{
-		add_action('customize_register', [$this, 'registerCustomizer']);
-		add_action('wp_enqueue_scripts', [$this, 'enqueueScripts']);
+	public function register(): void {
+		add_action( 'customize_register', array( $this, 'registerCustomizer' ) );
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueueScripts' ) );
 	}
 
-	public function registerCustomizer(\WP_Customize_Manager $wp_customize): void
-	{
-		$wp_customize->add_setting(self::SETTING_HEADER, [
-			'capability'        => 'edit_theme_options',
-			'sanitize_callback' => [self::class, 'sanitizeJsBody'],
-			'transport'         => 'refresh',
-		]);
+	public function registerCustomizer( \WP_Customize_Manager $wp_customize ): void {
+		$wp_customize->add_setting(
+			self::SETTING_HEADER,
+			array(
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => array( self::class, 'sanitizeJsBody' ),
+				'transport'         => 'refresh',
+			)
+		);
 
-		$wp_customize->add_control(self::SETTING_HEADER, [
-			'type'        => 'textarea',
-			'section'     => CustomizerSection::SECTION_SCRIPTS,
-			'label'       => __('Header JS', 'aemi-companion'),
-			'description' => __('Injected just before </head>. No <script> wrapper needed. Saved unfiltered only for users with the unfiltered_html capability.', 'aemi-companion'),
-		]);
+		$wp_customize->add_control(
+			self::SETTING_HEADER,
+			array(
+				'type'        => 'textarea',
+				'section'     => CustomizerSection::SECTION_SCRIPTS,
+				'label'       => __( 'Header JS', 'aemi-companion' ),
+				'description' => __( 'Injected just before </head>. No <script> wrapper needed. Saved unfiltered only for users with the unfiltered_html capability.', 'aemi-companion' ),
+			)
+		);
 
-		$wp_customize->add_setting(self::SETTING_FOOTER, [
-			'capability'        => 'edit_theme_options',
-			'sanitize_callback' => [self::class, 'sanitizeJsBody'],
-			'transport'         => 'refresh',
-		]);
+		$wp_customize->add_setting(
+			self::SETTING_FOOTER,
+			array(
+				'capability'        => 'edit_theme_options',
+				'sanitize_callback' => array( self::class, 'sanitizeJsBody' ),
+				'transport'         => 'refresh',
+			)
+		);
 
-		$wp_customize->add_control(self::SETTING_FOOTER, [
-			'type'        => 'textarea',
-			'section'     => CustomizerSection::SECTION_SCRIPTS,
-			'label'       => __('Footer JS', 'aemi-companion'),
-			'description' => __('Injected just before </body>. No <script> wrapper needed. Saved unfiltered only for users with the unfiltered_html capability.', 'aemi-companion'),
-		]);
+		$wp_customize->add_control(
+			self::SETTING_FOOTER,
+			array(
+				'type'        => 'textarea',
+				'section'     => CustomizerSection::SECTION_SCRIPTS,
+				'label'       => __( 'Footer JS', 'aemi-companion' ),
+				'description' => __( 'Injected just before </body>. No <script> wrapper needed. Saved unfiltered only for users with the unfiltered_html capability.', 'aemi-companion' ),
+			)
+		);
 	}
 
 	/**
@@ -80,33 +90,31 @@ final class HeaderFooterScripts
 	 * Otherwise the input is passed through `wp_kses_post`, which strips
 	 * `<script>` tags and dangerous attributes.
 	 */
-	public static function sanitizeJsBody(mixed $value): string
-	{
-		$value = is_string($value) ? $value : '';
-		if ($value === '') {
+	public static function sanitizeJsBody( mixed $value ): string {
+		$value = is_string( $value ) ? $value : '';
+		if ( $value === '' ) {
 			return '';
 		}
-		if (current_user_can('unfiltered_html')) {
+		if ( current_user_can( 'unfiltered_html' ) ) {
 			return $value;
 		}
-		return wp_kses_post($value);
+		return wp_kses_post( $value );
 	}
 
-	public function enqueueScripts(): void
-	{
-		$header = (string) get_theme_mod(self::SETTING_HEADER, '');
-		$footer = (string) get_theme_mod(self::SETTING_FOOTER, '');
+	public function enqueueScripts(): void {
+		$header = (string) get_theme_mod( self::SETTING_HEADER, '' );
+		$footer = (string) get_theme_mod( self::SETTING_FOOTER, '' );
 
-		if ($header !== '') {
-			wp_register_script(self::HANDLE_HEADER, false, [], AEMI_COMPANION_VERSION, false);
-			wp_enqueue_script(self::HANDLE_HEADER);
-			wp_add_inline_script(self::HANDLE_HEADER, $header, 'after');
+		if ( $header !== '' ) {
+			wp_register_script( self::HANDLE_HEADER, false, array(), AEMI_COMPANION_VERSION, false );
+			wp_enqueue_script( self::HANDLE_HEADER );
+			wp_add_inline_script( self::HANDLE_HEADER, $header, 'after' );
 		}
 
-		if ($footer !== '') {
-			wp_register_script(self::HANDLE_FOOTER, false, [], AEMI_COMPANION_VERSION, true);
-			wp_enqueue_script(self::HANDLE_FOOTER);
-			wp_add_inline_script(self::HANDLE_FOOTER, $footer, 'after');
+		if ( $footer !== '' ) {
+			wp_register_script( self::HANDLE_FOOTER, false, array(), AEMI_COMPANION_VERSION, true );
+			wp_enqueue_script( self::HANDLE_FOOTER );
+			wp_add_inline_script( self::HANDLE_FOOTER, $footer, 'after' );
 		}
 	}
 }
