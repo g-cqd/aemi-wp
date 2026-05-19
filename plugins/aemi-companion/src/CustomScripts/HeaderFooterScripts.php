@@ -29,7 +29,7 @@ use AemiCompanion\Support\CustomizerSection;
  *
  * @package AemiCompanion
  */
-final class HeaderFooterScripts {
+final class HeaderFooterScripts implements \AemiCompanion\Feature {
 
 	public const SETTING_HEADER = 'aemi_header_js_code';
 	public const SETTING_FOOTER = 'aemi_footer_js_code';

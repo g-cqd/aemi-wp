@@ -7,12 +7,6 @@ parameters:
 			path: plugins/aemi-companion/src/Analytics/BingSiteVerification.php
 
 		-
-			message: '#^Call to function method_exists\(\) with AemiCompanion\\Analytics\\BingSiteVerification\|AemiCompanion\\Analytics\\Gtag\|AemiCompanion\\CustomScripts\\HeaderFooterScripts\|AemiCompanion\\SEO\\MetaTags\|AemiCompanion\\SEO\\OpenGraph\|AemiCompanion\\SEO\\TwitterCard and ''register'' will always evaluate to true\.$#'
-			identifier: function.alreadyNarrowedType
-			count: 1
-			path: plugins/aemi-companion/src/Plugin.php
-
-		-
 			message: '#^Parameter \#2 \$args of method WP_Customize_Manager\:\:add_setting\(\) expects array\{type\?\: string, capability\?\: string, theme_supports\?\: array\<string\>\|string, default\?\: string, transport\?\: string, validate_callback\?\: callable\(\)\: mixed, sanitize_callback\?\: callable\(\)\: mixed, sanitize_js_callback\?\: callable\(\)\: mixed, \.\.\.\}, array\{default\: 0, capability\: ''edit_theme_options'', sanitize_callback\: array\{''AemiCompanion\\\\Support\\\\CustomizerSection'', ''sanitizeCheckbox''\}, transport\: ''refresh''\} given\.$#'
 			identifier: argument.type
 			count: 1
@@ -43,12 +37,6 @@ parameters:
 			path: src/comments.php
 
 		-
-			message: '#^Access to an undefined property WP_Term\:\:\$cat_ID\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/inc/customizer/controls.php
-
-		-
 			message: '#^Parameter \#1 \$object_type of function get_object_taxonomies expects array\<string\>\|string\|WP_Post, object\{post_type\: string\}&stdClass given\.$#'
 			identifier: argument.type
 			count: 1
@@ -61,7 +49,7 @@ parameters:
 			path: src/inc/customizer/controls.php
 
 		-
-			message: '#^Parameter \#3 \$args of class Aemi_Checkbox_Multiple constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_loop'', settings\: ''aemi_loop_cat…'', choices\: array\<string\>\} given\.$#'
+			message: '#^Parameter \#3 \$args of class Aemi_Checkbox_Multiple constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_loop'', settings\: ''aemi_loop_cat…'', choices\: array\<int, string\>\} given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/inc/customizer/controls.php
@@ -133,12 +121,6 @@ parameters:
 			path: src/inc/customizer/controls.php
 
 		-
-			message: '#^Ternary operator condition is always true\.$#'
-			identifier: ternary.alwaysTrue
-			count: 1
-			path: src/inc/customizer/controls.php
-
-		-
 			message: '#^Parameter \#2 \$status of function wp_script_is expects ''done''\|''enqueued''\|''queue''\|''registered''\|''to_do'', ''enqueue'' given\.$#'
 			identifier: argument.type
 			count: 1
@@ -151,88 +133,10 @@ parameters:
 			path: src/inc/customizer/custom-controls/dropdown-options.php
 
 		-
-			message: '#^Function wp_get_allowed_mime_types not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/inc/customizer/functions.php
-
-		-
-			message: '#^Function wp_get_allowed_mime_types not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/inc/customizer/sanitizer.php
-
-		-
-			message: '#^Access to an undefined property WP_Term\:\:\$cat_ID\.$#'
-			identifier: property.notFound
-			count: 1
-			path: src/inc/customizer/settings.php
-
-		-
 			message: '#^Parameter \#1 \$object_type of function get_object_taxonomies expects array\<string\>\|string\|WP_Post, object\{post_type\: string\}&stdClass given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/inc/customizer/settings.php
-
-		-
-			message: '#^Ternary operator condition is always true\.$#'
-			identifier: ternary.alwaysTrue
-			count: 1
-			path: src/inc/customizer/settings.php
-
-		-
-			message: '#^Callback expects 0 parameters, \$accepted_args is set to 2\.$#'
-			identifier: arguments.count
-			count: 3
-			path: src/inc/functions/comments.php
-
-		-
-			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''header\-menu'', container\: '''', menu_id\: ''overlay\-header\-menu'', menu_class\: ''overlay\-header\-menu…'', depth\: ''2''\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/inc/structure/aside.php
-
-		-
-			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''overlay\-menu'', container\: '''', menu_id\: ''overlay\-menu'', menu_class\: ''overlay\-menu menu'', depth\: ''4''\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/inc/structure/aside.php
-
-		-
-			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''social\-menu'', container\: '''', menu_id\: ''header\-social'', menu_class\: ''header\-block'', depth\: ''1''\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/inc/structure/aside.php
-
-		-
-			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''footer\-menu'', depth\: ''1''\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/inc/structure/footer.php
-
-		-
-			message: '#^Function jetpack_get_site_logo not found\.$#'
-			identifier: function.notFound
-			count: 1
-			path: src/inc/structure/header.php
-
-		-
-			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''header\-menu'', container\: '''', menu_id\: ''header\-menu'', menu_class\: ''header\-menu'', depth\: ''2''\} given\.$#'
-			identifier: argument.type
-			count: 1
-			path: src/inc/structure/header.php
-
-		-
-			message: '#^Ternary operator condition is always true\.$#'
-			identifier: ternary.alwaysTrue
-			count: 1
-			path: src/inc/structure/header.php
-
-		-
-			message: '#^If condition is always true\.$#'
-			identifier: if.alwaysTrue
-			count: 1
-			path: src/inc/structure/template-tags.php
 
 		-
 			message: '#^Parameter \#1 \$author_id of function get_author_posts_url expects int, string given\.$#'

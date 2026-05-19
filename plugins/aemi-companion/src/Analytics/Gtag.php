@@ -21,7 +21,7 @@ use AemiCompanion\Support\CustomizerSection;
  *
  * @package AemiCompanion
  */
-final class Gtag {
+final class Gtag implements \AemiCompanion\Feature {
 
 	public const SETTING_ID   = 'aemi_ga_id';
 	public const SETTING_TYPE = 'aemi_ga_type';

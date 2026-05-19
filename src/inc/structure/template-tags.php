@@ -296,7 +296,7 @@ if ( ! function_exists( 'aemi_post_meta_footer' ) ) {
 					<div class="post-meta">
 					<?php
 					foreach ( $metas as $meta ) {
-						if ( $meta_occ[ $meta ] ) {
+						if ( isset( $meta_occ[ $meta ] ) ) {
 							if ( $meta === 'post_tag' ) {
 								?>
 								<div class="meta-tags meta-item">

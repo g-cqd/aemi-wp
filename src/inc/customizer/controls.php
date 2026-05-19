@@ -146,7 +146,7 @@ if ( ! function_exists( 'aemi_customizer_controls__content_loop' ) ) {
 		$cat_labels = array();
 
 		foreach ( $categories as $cat ) {
-			$cat_labels[ $cat->cat_ID ] = $cat->name;
+			$cat_labels[ $cat->term_id ] = $cat->name;
 		}
 
 		$wp_customize->add_control(
@@ -344,7 +344,7 @@ if ( ! function_exists( 'aemi_customizer_controls__post_types' ) ) {
 
 			$array_of_metas = array();
 
-			$taxonomies = $post_type_object ? get_object_taxonomies( $post_type_object, 'objects' ) : array();
+			$taxonomies = get_object_taxonomies( $post_type_object, 'objects' );
 			foreach ( $taxonomies as $taxonomy ) {
 				$array_of_metas[] = $taxonomy;
 			}

@@ -92,7 +92,7 @@ if ( ! function_exists( 'aemi_customizer_settings__content_loop' ) ) {
 		$cat_ids = array();
 
 		foreach ( $categories as $cat ) {
-			$cat_ids[] = $cat->cat_ID;
+			$cat_ids[] = $cat->term_id;
 		}
 
 		$wp_customize->add_setting(
@@ -257,7 +257,7 @@ if ( ! function_exists( 'aemi_customizer_settings__post_types' ) ) {
 
 			$array_of_metas = array();
 
-			$taxonomies = $post_type_object ? get_object_taxonomies( $post_type_object, 'objects' ) : array();
+			$taxonomies = get_object_taxonomies( $post_type_object, 'objects' );
 			foreach ( $taxonomies as $taxonomy ) {
 				$array_of_metas[] = $taxonomy;
 			}

@@ -56,7 +56,7 @@ if ( ! function_exists( 'aemi_header_menu' ) ) {
 					'container'      => '',
 					'menu_id'        => 'header-menu',
 					'menu_class'     => 'header-menu',
-					'depth'          => '2',
+					'depth'          => 2,
 				)
 			);
 		}
@@ -67,7 +67,7 @@ if ( ! function_exists( 'aemi_header_menu' ) ) {
 if ( ! function_exists( 'aemi_header_branding' ) ) {
 	function aemi_header_branding() {
 
-		global $has_custom_logo, $has_jetpack_logo, $has_aemi_logo, $has_logo;
+		global $has_custom_logo, $has_aemi_logo, $has_logo;
 
 		$light_scheme_logo     = wp_get_attachment_url( get_theme_mod( 'aemi_light_scheme_logo' ) );
 		$dark_scheme_logo      = wp_get_attachment_url( get_theme_mod( 'aemi_dark_scheme_logo' ) );
@@ -79,11 +79,10 @@ if ( ! function_exists( 'aemi_header_branding' ) ) {
 
 		$lazy_load = $scheme_user_pref || $color_scheme === 'auto';
 
-		$has_aemi_logo    = $has_light_scheme_logo || $has_dark_scheme_logo;
-		$has_custom_logo  = function_exists( 'the_custom_logo' ) ? has_custom_logo() : false;
-		$has_jetpack_logo = function_exists( 'jetpack_has_site_logo' ) ? jetpack_has_site_logo() : false;
+		$has_aemi_logo   = $has_light_scheme_logo || $has_dark_scheme_logo;
+		$has_custom_logo = has_custom_logo();
 
-		$has_logo = $has_custom_logo || $has_jetpack_logo || $has_aemi_logo;
+		$has_logo = $has_custom_logo || $has_aemi_logo;
 
 		printf(
 			'<div id="site-branding">%1$s',
@@ -120,7 +119,7 @@ if ( ! function_exists( 'aemi_header_branding' ) ) {
 		);
 
 		if ( $has_logo ) {
-			if ( $has_custom_logo || $has_jetpack_logo || $has_aemi_logo ) {
+			if ( $has_custom_logo || $has_aemi_logo ) {
 				/*
 				 * The logo is the LCP candidate on every above-the-fold
 				 * paint. Always emit width + height (CLS fix) and a
@@ -152,16 +151,13 @@ if ( ! function_exists( 'aemi_header_branding' ) ) {
 					</div>
 					<?php
 
-				} elseif ( $has_custom_logo || $has_jetpack_logo ) {
+				} elseif ( $has_custom_logo ) {
 					$scheme_class = '';
 					if ( $has_aemi_logo ) {
 						$scheme_class = $has_light_scheme_logo ? 'dark' : 'light';
 					}
 
-					$logo_src = '';
-					if ( $has_custom_logo ) {
-						$logo_src = $has_custom_logo ? wp_get_attachment_image_src( get_theme_mod( 'custom_logo' ), 'aemi-logo' ) : jetpack_get_site_logo();
-					}
+					$logo_src = wp_get_attachment_image_src( get_theme_mod( 'custom_logo' ), 'aemi-logo' );
 
 					if ( $scheme_class !== '' ) {
 						printf( '<div class="%s">', esc_attr( $scheme_class ) );

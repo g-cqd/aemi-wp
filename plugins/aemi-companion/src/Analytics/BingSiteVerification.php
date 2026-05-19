@@ -16,7 +16,7 @@ use AemiCompanion\Support\CustomizerSection;
  *
  * @package AemiCompanion
  */
-final class BingSiteVerification {
+final class BingSiteVerification implements \AemiCompanion\Feature {
 
 	public const SETTING_ENABLED = 'aemi_bing_meta_tag';
 	public const SETTING_CONTENT = 'aemi_bing_meta_tag_content';

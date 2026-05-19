@@ -20,7 +20,7 @@ namespace AemiCompanion\Support;
  *
  * @package AemiCompanion
  */
-abstract class PostMetabox {
+abstract class PostMetabox implements \AemiCompanion\Feature {
 
 	protected string $metaboxId;
 	protected string $nonceAction;

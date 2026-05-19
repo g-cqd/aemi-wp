@@ -31,7 +31,7 @@ if ( ! function_exists( 'aemi_aside_wrapper_menu' ) ) {
 						'container'      => '',
 						'menu_id'        => 'overlay-header-menu',
 						'menu_class'     => 'overlay-header-menu menu',
-						'depth'          => '2',
+						'depth'          => 2,
 					)
 				);
 		}
@@ -42,7 +42,7 @@ if ( ! function_exists( 'aemi_aside_wrapper_menu' ) ) {
 					'container'      => '',
 					'menu_id'        => 'overlay-menu',
 					'menu_class'     => 'overlay-menu menu',
-					'depth'          => '4',
+					'depth'          => 4,
 				)
 			);
 		}
@@ -56,7 +56,7 @@ if ( ! function_exists( 'aemi_aside_wrapper_menu' ) ) {
 						'container'      => '',
 						'menu_id'        => 'header-social',
 						'menu_class'     => 'header-block',
-						'depth'          => '1',
+						'depth'          => 1,
 					)
 				);
 			}

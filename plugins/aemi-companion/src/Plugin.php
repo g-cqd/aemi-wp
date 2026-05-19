@@ -25,7 +25,7 @@ final class Plugin {
 
 	private static ?Plugin $instance = null;
 
-	/** @var array<int, object> */
+	/** @var array<int, Feature> */
 	private array $features = array();
 
 	private bool $booted = false;
@@ -93,14 +93,12 @@ final class Plugin {
 		);
 
 		foreach ( $this->features as $feature ) {
-			if ( method_exists( $feature, 'register' ) ) {
-				$feature->register();
-			}
+			$feature->register();
 		}
 	}
 
 	/**
-	 * @return array<int, object>
+	 * @return array<int, Feature>
 	 */
 	public function features(): array {
 		return $this->features;

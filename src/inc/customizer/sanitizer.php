@@ -47,6 +47,6 @@ if ( ! function_exists( 'aemi_sanitize_dropdown_pages' ) ) {
 
 if ( ! function_exists( 'aemi_sanitize_media' ) ) {
 	function aemi_sanitize_media( $filename ) {
-		return in_array( mime_content_type( $filename ), wp_get_allowed_mime_types(), true ) ? $filename : null;
+		return in_array( mime_content_type( $filename ), get_allowed_mime_types(), true ) ? $filename : null;
 	}
 }
