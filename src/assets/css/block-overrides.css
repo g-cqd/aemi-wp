@@ -1,0 +1,15 @@
+/*!
+ * Aemi — block library overrides
+ *
+ * Loaded AFTER `wp-block-library` (the WordPress core block stylesheet) so
+ * any rule in this file overrides the equivalent core rule by cascade order.
+ *
+ * Intentionally empty: theme.json now expresses the bulk of the block-level
+ * styling for the Aemi theme. Use this file only for adjustments that
+ * theme.json cannot express (per-block tweaks for specific block markup
+ * patterns, third-party-block compatibility shims, etc.).
+ *
+ * Added in P3b as part of removing the `wp_dequeue_style('wp-block-library')`
+ * anti-pattern (P1b P-01). P3c will populate this file with what the theme
+ * actually still needs after the asset-pipeline rewrite.
+ */

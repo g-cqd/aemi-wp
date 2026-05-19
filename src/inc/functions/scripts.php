@@ -119,20 +119,30 @@ if (!function_exists('aemi_scripts'))
 {
 	function aemi_scripts()
 	{
+		global $aemi_version;
 		/**
          * Register Styles
          */
         wp_register_style( 'aemi-style-debug', get_template_directory_uri() . '/assets/css/style.css');
 		wp_register_style( 'aemi-style', get_template_directory_uri() . '/assets/css/style.min.css' );
 		/**
+         * Register block overrides — loaded AFTER wp-block-library so the
+         * core block stylesheet remains the baseline and the theme only
+         * adjusts what it actually needs to. Replaces the previous
+         * wp_dequeue_style('wp-block-library') anti-pattern (P1b P-01).
+         */
+		wp_register_style(
+			'aemi-block-overrides',
+			get_template_directory_uri() . '/assets/css/block-overrides.css',
+			[ 'wp-block-library' ],
+			$aemi_version
+		);
+		wp_enqueue_style( 'aemi-block-overrides' );
+		/**
          * Register Aemi Script
          */
 		wp_register_script( 'aemi-script-debug', get_template_directory_uri() . '/assets/js/aemi.js', false, false, false );
 		wp_register_script( 'aemi-script', get_template_directory_uri() . '/assets/js/aemi.min.js', false, false, false );
-		/**
-         * Dequeue Default Style
-         */
-		wp_dequeue_style( 'wp-block-library' );
         /**
          * Enqueue Styles and Scripts depending on debug mode
          */
