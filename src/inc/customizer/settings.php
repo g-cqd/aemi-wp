@@ -19,25 +19,6 @@ if (!function_exists('aemi_customizer_settings__colors'))
 	}
 }
 
-if (!function_exists('aemi_customizer_settings__comments'))
-{
-	function aemi_customizer_settings__comments($wp_customize)
-	{
-		// aemi_add_settings([
-		// 	[
-		// 		'name' => 'aemi_display_comments',
-		// 		'type' => 'checkbox',
-		// 		'default' => 1
-		// 	],
-		// 	[
-		// 		'name' => 'aemi_remove_recent_comments_style',
-		// 		'type' => 'checkbox',
-		// 		'default' => 0
-		// 	]
-		// ], $wp_customize);
-	}
-}
-
 if (!function_exists('aemi_customizer_settings__content_loop'))
 {
 	function aemi_customizer_settings__content_loop($wp_customize)
@@ -62,24 +43,6 @@ if (!function_exists('aemi_customizer_settings__content_loop'))
 			'default' => 'span_full',
 			'sanitize_callback' => 'aemi_sanitize_dropdown_options',
 		]);
-
-		/*
-		 * For a future Update
-		 *
-
-		$wp_customize->add_setting('aemi_post_font_heading', [
-			'default' => 'unset',
-			'sanitize_callback' => 'aemi_sanitize_dropdown_options',
-		]);
-
-		$wp_customize->add_setting('aemi_post_font_heading', [
-			'default' => 'unset',
-			'sanitize_callback' => 'aemi_sanitize_dropdown_options',
-		]);
-
-		 *
-		 *
-		 */
 
 		aemi_add_settings([
 			[

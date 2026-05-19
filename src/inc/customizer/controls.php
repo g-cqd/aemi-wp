@@ -161,45 +161,6 @@ if (!function_exists('aemi_customizer_controls__content_loop')) {
     }
 }
 
-if (!function_exists('aemi_customizer_controls__footer')) {
-    function aemi_customizer_controls__footer($wp_customize)
-    {
-        $wp_customize->add_control(new Aemi_Dropdown_Options(
-            $wp_customize,
-            'aemi_footer_width',
-            [
-             'label'     =>      __('Footer Width', 'aemi'),
-             'description'   =>  __('Change footer width.', 'aemi'),
-             'section'   =>      'aemi_footer',
-             'settings'  =>      'aemi_footer_width',
-             'choices'  => [
-                'default_width'                => __('Default Width', 'aemi'),
-                'wider_width'                   => __('Wider Width', 'aemi'),
-                'near_width'                   => __('Near Full Width', 'aemi'),
-                'full_width'                  => __('Full Width', 'aemi')
-             ]
-        ]
-        ));
-
-        $wp_customize->add_control(new Aemi_Dropdown_Options(
-            $wp_customize,
-            'aemi_footer_column_layout',
-            [
-             'label'     =>      __('Footer Column Layout', 'aemi'),
-             'description'   =>  __('Choose maximum number of column to display widgets in Footer.', 'aemi'),
-             'section'   =>      'aemi_footer',
-             'settings'  =>      'aemi_footer_column_layout',
-             'choices'  => [
-                'one_column'       => __('Single Column', 'aemi'),
-                'two_columns'       => __('Two Columns', 'aemi'),
-                'three_columns'     => __('Three Columns', 'aemi'),
-                'four_columns'     => __('Four Columns', 'aemi')
-             ]
-        ]
-        ));
-    }
-}
-
 if (!function_exists('aemi_customizer_controls__header')) {
     function aemi_customizer_controls__header($wp_customize)
     {
