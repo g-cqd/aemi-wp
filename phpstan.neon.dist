@@ -1,4 +1,5 @@
 includes:
+    - phpstan-baseline.neon
     - vendor/szepeviktor/phpstan-wordpress/extension.neon
 
 parameters:
@@ -6,6 +7,9 @@ parameters:
 
     paths:
         - src
+        - plugins/aemi-companion/aemi-companion.php
+        - plugins/aemi-companion/uninstall.php
+        - plugins/aemi-companion/src
 
     excludePaths:
         - src/assets/js/*

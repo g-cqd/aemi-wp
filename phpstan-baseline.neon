@@ -1,0 +1,241 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#2 \$args of method WP_Customize_Manager\:\:add_setting\(\) expects array\{type\?\: string, capability\?\: string, theme_supports\?\: array\<string\>\|string, default\?\: string, transport\?\: string, validate_callback\?\: callable\(\)\: mixed, sanitize_callback\?\: callable\(\)\: mixed, sanitize_js_callback\?\: callable\(\)\: mixed, \.\.\.\}, array\{default\: 0, capability\: ''edit_theme_options'', sanitize_callback\: array\{''AemiCompanion\\\\Support\\\\CustomizerSection'', ''sanitizeCheckbox''\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: plugins/aemi-companion/src/Analytics/BingSiteVerification.php
+
+		-
+			message: '#^Call to function method_exists\(\) with AemiCompanion\\Analytics\\BingSiteVerification\|AemiCompanion\\Analytics\\Gtag\|AemiCompanion\\CustomScripts\\HeaderFooterScripts\|AemiCompanion\\SEO\\MetaTags\|AemiCompanion\\SEO\\OpenGraph\|AemiCompanion\\SEO\\TwitterCard and ''register'' will always evaluate to true\.$#'
+			identifier: function.alreadyNarrowedType
+			count: 1
+			path: plugins/aemi-companion/src/Plugin.php
+
+		-
+			message: '#^Parameter \#2 \$args of method WP_Customize_Manager\:\:add_setting\(\) expects array\{type\?\: string, capability\?\: string, theme_supports\?\: array\<string\>\|string, default\?\: string, transport\?\: string, validate_callback\?\: callable\(\)\: mixed, sanitize_callback\?\: callable\(\)\: mixed, sanitize_js_callback\?\: callable\(\)\: mixed, \.\.\.\}, array\{default\: 0, capability\: ''edit_theme_options'', sanitize_callback\: array\{''AemiCompanion\\\\Support\\\\CustomizerSection'', ''sanitizeCheckbox''\}, transport\: ''refresh''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: plugins/aemi-companion/src/SEO/MetaTags.php
+
+		-
+			message: '#^Parameter \#2 \$args of method WP_Customize_Manager\:\:add_setting\(\) expects array\{type\?\: string, capability\?\: string, theme_supports\?\: array\<string\>\|string, default\?\: string, transport\?\: string, validate_callback\?\: callable\(\)\: mixed, sanitize_callback\?\: callable\(\)\: mixed, sanitize_js_callback\?\: callable\(\)\: mixed, \.\.\.\}, array\{default\: 0, capability\: ''edit_theme_options'', sanitize_callback\: array\{''AemiCompanion\\\\Support\\\\CustomizerSection'', ''sanitizeCheckbox''\}, transport\: ''refresh''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: plugins/aemi-companion/src/SEO/OpenGraph.php
+
+		-
+			message: '#^Parameter \#2 \$args of method WP_Customize_Manager\:\:add_setting\(\) expects array\{type\?\: string, capability\?\: string, theme_supports\?\: array\<string\>\|string, default\?\: string, transport\?\: string, validate_callback\?\: callable\(\)\: mixed, sanitize_callback\?\: callable\(\)\: mixed, sanitize_js_callback\?\: callable\(\)\: mixed, \.\.\.\}, array\{default\: 0, capability\: ''edit_theme_options'', sanitize_callback\: array\{''AemiCompanion\\\\Support\\\\CustomizerSection'', ''sanitizeCheckbox''\}, transport\: ''refresh''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: plugins/aemi-companion/src/SEO/TwitterCard.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_list_comments expects array\{walker\?\: object, max_depth\?\: int, style\?\: string, callback\?\: callable\(\)\: mixed, end\-callback\?\: callable\(\)\: mixed, type\?\: string, page\?\: int, per_page\?\: int, \.\.\.\}, ''type\=pingback'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/comments.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_list_comments expects array\{walker\?\: object, max_depth\?\: int, style\?\: string, callback\?\: callable\(\)\: mixed, end\-callback\?\: callable\(\)\: mixed, type\?\: string, page\?\: int, per_page\?\: int, \.\.\.\}, ''type\=trackback'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/comments.php
+
+		-
+			message: '#^Access to an undefined property WP_Term\:\:\$cat_ID\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#1 \$object_type of function get_object_taxonomies expects array\<string\>\|string\|WP_Post, object\{post_type\: string\}&stdClass given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Checkbox_Multiple constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_loop'', settings\: ''aemi_loop_added…'', choices\: array\<string, string\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Checkbox_Multiple constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_loop'', settings\: ''aemi_loop_cat…'', choices\: array\<string\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Dropdown_Options constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_colors'', settings\: ''aemi_color_scheme'', choices\: array\{light\: string, dark\: string, auto\: string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Dropdown_Options constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_loop'', settings\: ''aemi_post_column…'', choices\: array\{one_column\: string, two_columns\: string, three_columns\: string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Dropdown_Options constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_loop'', settings\: ''aemi_post_layout'', choices\: array\{no_img\: string, stack\: string, cover\: string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Dropdown_Options constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_loop'', settings\: ''aemi_post_sticky…'', choices\: array\{span_1\: string, span_2\: string, span_full\: string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Dropdown_Options constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_loop'', settings\: ''aemi_post_width'', choices\: array\{default_width\: string, wider_width\: string, near_width\: string, full_width\: string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Dropdown_Options constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_widgets'', settings\: ''aemi_widget_footer…'', choices\: array\{default_width\: string, wider_width\: string, near_width\: string, full_width\: string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Dropdown_Options constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_widgets'', settings\: ''aemi_widget_footer…'', choices\: array\{one_column\: string, two_columns\: string, three_columns\: string, four_columns\: string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Dropdown_Options constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_widgets'', settings\: ''aemi_widget_overlay…'', choices\: array\{default_width\: string, wider_width\: string, near_width\: string, full_width\: string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class Aemi_Dropdown_Options constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, section\: ''aemi_widgets'', settings\: ''aemi_widget_overlay…'', choices\: array\{one_column\: string, two_columns\: string, three_columns\: string, four_columns\: string\}\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Media_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, settings\: ''aemi_dark_scheme…'', section\: ''aemi_identity'', mime_type\: ''image''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#3 \$args of class WP_Customize_Media_Control constructor expects array\{instance_number\?\: int, manager\?\: WP_Customize_Manager, id\?\: string, settings\?\: array, setting\?\: string, capability\?\: string, priority\?\: int, section\?\: string, \.\.\.\}, array\{label\: string, description\: string, settings\: ''aemi_light_scheme…'', section\: ''aemi_identity'', mime_type\: ''image''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: src/inc/customizer/controls.php
+
+		-
+			message: '#^Parameter \#2 \$status of function wp_script_is expects ''done''\|''enqueued''\|''queue''\|''registered''\|''to_do'', ''enqueue'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/custom-controls/checkbox-multiple.php
+
+		-
+			message: '#^Parameter \#2 \$status of function wp_script_is expects ''done''\|''enqueued''\|''queue''\|''registered''\|''to_do'', ''enqueue'' given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/custom-controls/dropdown-options.php
+
+		-
+			message: '#^Function wp_get_allowed_mime_types not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/inc/customizer/functions.php
+
+		-
+			message: '#^Function wp_get_allowed_mime_types not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/inc/customizer/sanitizer.php
+
+		-
+			message: '#^Access to an undefined property WP_Term\:\:\$cat_ID\.$#'
+			identifier: property.notFound
+			count: 1
+			path: src/inc/customizer/settings.php
+
+		-
+			message: '#^Parameter \#1 \$object_type of function get_object_taxonomies expects array\<string\>\|string\|WP_Post, object\{post_type\: string\}&stdClass given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/customizer/settings.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: src/inc/customizer/settings.php
+
+		-
+			message: '#^Callback expects 0 parameters, \$accepted_args is set to 2\.$#'
+			identifier: arguments.count
+			count: 3
+			path: src/inc/functions/comments.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''header\-menu'', container\: '''', menu_id\: ''overlay\-header\-menu'', menu_class\: ''overlay\-header\-menu…'', depth\: ''2''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/structure/aside.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''overlay\-menu'', container\: '''', menu_id\: ''overlay\-menu'', menu_class\: ''overlay\-menu menu'', depth\: ''4''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/structure/aside.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''social\-menu'', container\: '''', menu_id\: ''header\-social'', menu_class\: ''header\-block'', depth\: ''1''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/structure/aside.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''footer\-menu'', depth\: ''1''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/structure/footer.php
+
+		-
+			message: '#^Function jetpack_get_site_logo not found\.$#'
+			identifier: function.notFound
+			count: 1
+			path: src/inc/structure/header.php
+
+		-
+			message: '#^Parameter \#1 \$args of function wp_nav_menu expects array\{menu\?\: int\|string\|WP_Term, menu_class\?\: string, menu_id\?\: string, container\?\: string, container_class\?\: string, container_id\?\: string, container_aria_label\?\: string, fallback_cb\?\: \(callable\(\)\: mixed\)\|false, \.\.\.\}, array\{theme_location\: ''header\-menu'', container\: '''', menu_id\: ''header\-menu'', menu_class\: ''header\-menu'', depth\: ''2''\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/structure/header.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: src/inc/structure/header.php
+
+		-
+			message: '#^If condition is always true\.$#'
+			identifier: if.alwaysTrue
+			count: 1
+			path: src/inc/structure/template-tags.php
+
+		-
+			message: '#^Parameter \#1 \$author_id of function get_author_posts_url expects int, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: src/inc/structure/template-tags.php
