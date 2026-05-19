@@ -232,6 +232,7 @@ if (!function_exists('aemi_get_meta_desc'))
 		switch (true) {
 			case is_archive():
 			$meta_desc = get_the_archive_description();
+			break;
 			case is_search():
 			$query = get_search_query();
 			if ($query == '')
