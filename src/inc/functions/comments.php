@@ -37,7 +37,7 @@ if (!function_exists('aemi_remove_comments'))
     
     	if ($pagenow === 'edit-comments.php')
     	{
-    	    wp_redirect(admin_url());
+    	    wp_safe_redirect(admin_url());
     	    exit;
     	}
     	add_action('init', function ()
