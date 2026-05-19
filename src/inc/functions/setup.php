@@ -42,7 +42,15 @@ if (!function_exists('aemi_setup'))
 			]
 		);
 
-		add_theme_support( 'html5' );
+		add_theme_support( 'html5', [
+			'comment-list',
+			'comment-form',
+			'search-form',
+			'gallery',
+			'caption',
+			'script',
+			'style',
+		] );
 		add_theme_support( 'align-wide' );
 		add_theme_support( 'site-logo' );
 		// add_theme_support( 'wp-block-styles' );
