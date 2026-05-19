@@ -2,3 +2,17 @@
 *.DS_Store
 node_modules
 dist/
+
+# Modernization workspace (plan, schedule, progress, audit reports, locks, logs)
+.aemi-modernization/
+
+# Tooling artifacts
+/vendor/
+/.phpunit.cache/
+/.phpcs-cache
+/.phpstan-cache
+/coverage/
+/.lighthouseci/
+/test-results/
+/playwright-report/
+/blob-report/
