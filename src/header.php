@@ -24,7 +24,7 @@ if ($custom_background_color != '')
     <body <?php body_class(); ?> <?php echo $style != '' ? $style : '' ?>>
         <?php wp_body_open(); ?>
         <?php do_action('aemi_header_before'); ?>
-        <header id="site-header"<?php echo is_singular() & has_post_thumbnail() ? ' class="color-scheme-dark"' : '' ?>>
+        <header id="site-header"<?php echo is_singular() && has_post_thumbnail() ? ' class="color-scheme-dark"' : '' ?>>
             <?php
             printf(
                 '<a class="skip-link focusable screen-reader-text button" href="#%1$s" tabindex="0">%2$s</a>',
