@@ -142,7 +142,7 @@ if (!function_exists('aemi_header_branding'))
 					$scheme_class = '';
 					if ($has_aemi_logo)
 					{
-						$scheme_class = ' class="' . ($has_light_scheme_logo ? 'dark' : 'light') . '"';
+						$scheme_class = $has_light_scheme_logo ? 'dark' : 'light';
 					}
 
 					$logo_src = '';
@@ -151,14 +151,22 @@ if (!function_exists('aemi_header_branding'))
 						$logo_src = $has_custom_logo ? wp_get_attachment_image_src( get_theme_mod( 'custom_logo' ), 'aemi-logo' ) : jetpack_get_site_logo();
 					}
 
-					?><div<?php echo $scheme_class ?>><?php echo sprintf(
+					if ($scheme_class !== '')
+					{
+						printf('<div class="%s">', esc_attr($scheme_class));
+					}
+					else
+					{
+						echo '<div>';
+					}
+					printf(
 						'<a href="%1$s" class="custom-logo-link" title="%2$s • %3$s" rel="home"><img src="%4$s" alt="%2$s Logo for Dark Scheme" height="40"></a>',
 						esc_url(home_url()),
 						esc_attr(get_bloginfo('name')),
 						esc_attr__('Home', 'aemi'),
 						esc_url(aemi_ensure_https($logo_src))
-
-					) ?></div><?php
+					);
+					echo '</div>';
 				}
 				if ($has_dark_scheme_logo)
 				{
