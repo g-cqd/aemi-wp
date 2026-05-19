@@ -77,9 +77,6 @@ if (!function_exists('aemi_footer_wp_footer'))
 {
 	function aemi_footer_wp_footer()
 	{
-		if (wp_footer())
-		{
-			wp_footer();
-		}
+		wp_footer();
 	}
 }
