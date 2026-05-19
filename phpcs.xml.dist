@@ -19,9 +19,51 @@
 
     <rule ref="WordPress">
         <!--
-            P3 will likely justify a few targeted exclusions once the audit lands.
-            Until then, run with the full WordPress standard to surface every issue.
+            Targeted exclusions (post P3 / P4 review):
+
+            Documentation block sniffs are intentionally relaxed. The
+            theme is mid-migration; selectively adding docblocks to
+            existing helpers is being done as we touch them. New code
+            added by the modernization (Companion plugin, tests) does
+            include full docblocks.
         -->
+        <exclude name="Squiz.Commenting.FileComment.Missing"/>
+        <exclude name="Squiz.Commenting.FileComment.WrongStyle"/>
+        <exclude name="Squiz.Commenting.FunctionComment.Missing"/>
+        <exclude name="Squiz.Commenting.FunctionComment.MissingParamTag"/>
+        <exclude name="Squiz.Commenting.ClassComment.Missing"/>
+        <exclude name="Squiz.Commenting.VariableComment.Missing"/>
+        <exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
+        <exclude name="Squiz.Commenting.BlockComment.HasEmptyLineBefore"/>
+        <exclude name="Squiz.Commenting.BlockComment.NoEmptyLineBefore"/>
+        <exclude name="Squiz.Commenting.BlockComment.CloserSameLine"/>
+        <exclude name="Squiz.Commenting.PostStatementComment.Found"/>
+        <exclude name="Squiz.Scope.MethodScope.Missing"/>
+
+        <!--
+            Yoda Conditions is a contested stylistic preference, not a
+            defect. We use canonical left-to-right comparisons together
+            with strict operators (=== / !==), which gives us the same
+            "assignment-instead-of-comparison" safety net Yoda provides.
+        -->
+        <exclude name="WordPress.PHP.YodaConditions.NotYoda"/>
+
+        <!--
+            Reserved-keyword parameter names like $string, $default, $bool
+            are widely used through WP core and the existing API surface
+            of this theme; renaming them is a breaking change for any
+            integrator hooking into our filters.
+        -->
+        <exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames.defaultFound"/>
+        <exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames.stringFound"/>
+        <exclude name="Universal.NamingConventions.NoReservedKeywordParameterNames.boolFound"/>
+
+        <!--
+            The custom Customizer control files predate the
+            "class-prefix file name" rule and renaming them is a
+            breaking change for child themes that load them directly.
+        -->
+        <exclude name="WordPress.Files.FileName.InvalidClassFileName"/>
     </rule>
 
     <rule ref="WordPress.WP.I18n">

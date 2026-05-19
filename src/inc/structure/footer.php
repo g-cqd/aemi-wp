@@ -63,9 +63,10 @@ if ( ! function_exists( 'aemi_footer_credit' ) ) {
 		<span id="site-credit">
 		<?php
 			printf(
-				__( '%1$s %2$s %3$s. All Rights Reserved.', 'aemi' ),
+				/* translators: 1: Copyright symbol. 2: Current year. 3: Site name. */
+				esc_html__( '%1$s %2$s %3$s. All Rights Reserved.', 'aemi' ),
 				'&copy;',
-				date( 'Y' ),
+				esc_html( wp_date( 'Y' ) ),
 				esc_html( get_bloginfo( 'name' ) )
 			);
 		?>

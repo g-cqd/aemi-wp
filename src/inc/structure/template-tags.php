@@ -170,7 +170,7 @@ if ( ! function_exists( 'aemi_info_author' ) ) {
 		$author_single = $author_mod == 'single';
 		$author_loop   = $author_mod == 'loop';
 		$singular      = is_singular();
-		if ( ! $author_none && ( $author_both || ( $singular && $author_single || ! $singular && $author_loop ) ) ) {
+		if ( ! $author_none && ( $author_both || ( ( $singular && $author_single ) || ( ! $singular && $author_loop ) ) ) ) {
 			$tag       = 'div';
 			$screader  = ' screen-reader-text';
 			$href_attr = '';
@@ -181,11 +181,11 @@ if ( ! function_exists( 'aemi_info_author' ) ) {
 			}
 			printf(
 				'<%1$s class="post-author"%2$s>%3$s%4$s</%1$s>',
-				$tag,
-				$href_attr,
+				esc_attr( $tag ),
+				$href_attr, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- string built from esc_url + literal " href=" wrapper.
 				sprintf(
 					'<span class="author-pre-text%1$s">%2$s</span>',
-					$screader,
+					esc_attr( $screader ),
 					esc_html__( 'Written by ', 'aemi' )
 				),
 				sprintf(

@@ -13,26 +13,26 @@ $comments_by_type = aemi_separate_comments();
 
 if ( have_comments() ) {
 	if ( ! empty( $comments_by_type['comment'] ) ) {
-		$comment_count = count( $comments_by_type['comment'] )
+		$comment_count = count( $comments_by_type['comment'] );
 
 		?>
 		<div id="comments-section" class="reaction-section">
 			<h2 class="comments-title h1">
 			<?php
 			printf(
+				/* translators: 1: Number of comments. 2: Post title. */
 				esc_html(
 					_nx(
-						'One Comment',
-						'%1$s Comments',
+						'%1$s Comment on %2$s',
+						'%1$s Comments on %2$s',
 						$comment_count,
 						'comment title',
 						'aemi'
 					)
 				),
-				number_format_i18n( $comment_count ),
-				'<span>' . esc_html( get_the_title() ) . '</span>'
+				esc_html( number_format_i18n( $comment_count ) ),
+				'<span>' . esc_html( get_the_title() ) . '</span>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- markup is hard-coded; title is escaped above.
 			);
-
 			?>
 			</h2>
 			<?php
@@ -82,7 +82,7 @@ if ( have_comments() ) {
 
 if (
 	comments_open() ||
-	get_comments_number() && post_type_supports( get_post_type(), 'comments' ) ) {
+	( get_comments_number() && post_type_supports( get_post_type(), 'comments' ) ) ) {
 	comment_form();
 }
 
