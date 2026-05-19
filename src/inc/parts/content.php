@@ -1,17 +1,20 @@
 
 
-<article id="entry-<?php the_ID(); ?>" <?php
+<article id="entry-<?php the_ID(); ?>" 
+<?php
 
-$classes = ['entry'];
-if (is_sticky())
-{
+$classes = array( 'entry' );
+if ( is_sticky() ) {
 	$classes[] = 'sticky';
 }
 
-post_class($classes);
+post_class( $classes );
 
-?> ><?php
+?>
+>
+<?php
 
-do_action('aemi_loop_post');
+do_action( 'aemi_loop_post' );
 
-?></article>
+?>
+</article>

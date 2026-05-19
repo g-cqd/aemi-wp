@@ -1,7 +1,6 @@
 <?php
 
-if (!function_exists('aemi_image_editor_output_format'))
-{
+if ( ! function_exists( 'aemi_image_editor_output_format' ) ) {
 	/**
 	 * Generate WebP alongside JPEG derivatives.
 	 *
@@ -24,14 +23,12 @@ if (!function_exists('aemi_image_editor_output_format'))
 	 * filter is simply not registered and uploads continue working as
 	 * before.
 	 */
-	function aemi_image_editor_output_format( $formats )
-	{
+	function aemi_image_editor_output_format( $formats ) {
 		$formats['image/jpeg'] = 'image/webp';
 		return $formats;
 	}
 }
 
-if ( class_exists( 'WP_Image_Editor' ) && WP_Image_Editor::supports_mime_type( 'image/webp' ) )
-{
+if ( class_exists( 'WP_Image_Editor' ) && WP_Image_Editor::supports_mime_type( 'image/webp' ) ) {
 	add_filter( 'image_editor_output_format', 'aemi_image_editor_output_format' );
 }
