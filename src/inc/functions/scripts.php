@@ -99,3 +99,52 @@ if (!function_exists('aemi_gutenberg_editor_style'))
 		wp_enqueue_style( 'aemi-gutenberg-style', get_template_directory_uri() . '/assets/css/admin/gutenberg.style.css' );
 	}
 }
+
+if (!function_exists('aemi_preload_primary_font'))
+{
+	/**
+	 * Preload the primary self-hosted variable font.
+	 *
+	 * Inter.var.woff2 is the font that renders all body text and (via
+	 * the Inter Display family fallback chain) most headings. Preloading
+	 * it removes the round-trip the browser would otherwise have to take
+	 * between CSS parse and font fetch, shaving a measurable chunk off
+	 * LCP on cold caches.
+	 *
+	 * Hooked through wp_preload_resources (WP 6.1+). The theme declares
+	 * `Requires at least: 6.5` so the function_exists() guard is purely
+	 * defensive — older WP installs simply skip the hint.
+	 */
+	function aemi_preload_primary_font( $preload )
+	{
+		$preload[] = [
+			'href'        => get_template_directory_uri() . '/assets/fonts/Inter.var.woff2',
+			'as'          => 'font',
+			'type'        => 'font/woff2',
+			'crossorigin' => 'anonymous',
+		];
+		return $preload;
+	}
+}
+
+if ( function_exists( 'wp_preload_resources' ) )
+{
+	add_filter( 'wp_preload_resources', 'aemi_preload_primary_font' );
+}
+
+if (!function_exists('aemi_resource_hints'))
+{
+	/**
+	 * Resource hints filter.
+	 *
+	 * After P-04/E11 fonts are self-hosted, so no third-party origin
+	 * needs a preconnect on the LCP path. The filter is kept as the
+	 * extension point that the companion plugin can populate (e.g. with
+	 * a preconnect to googletagmanager.com when GA is configured).
+	 */
+	function aemi_resource_hints( $hints, $relation_type )
+	{
+		return $hints;
+	}
+}
+add_filter( 'wp_resource_hints', 'aemi_resource_hints', 10, 2 );
