@@ -28,7 +28,7 @@ class Aemi_Dropdown_Options extends WP_Customize_Control {
 		<?php endif; ?>
 
 		<?php if ( !empty( $this->description ) ) : ?>
-			<span class="description customize-control-description"><?php echo $this->description; ?></span>
+			<span class="description customize-control-description"><?php echo wp_kses_post( $this->description ); ?></span>
 		<?php endif; ?>
 
 		<?php $current_value = $this->value(); ?>
@@ -41,6 +41,6 @@ class Aemi_Dropdown_Options extends WP_Customize_Control {
 			<?php endforeach; ?>
 		</select>
 
-		<input type="hidden" <?php $this->link(); ?> value="<?php echo esc_attr( $this->value ); ?>" />
+		<input type="hidden" <?php $this->link(); ?> value="<?php echo esc_attr( $this->value() ); ?>" />
 	<?php }
 }
