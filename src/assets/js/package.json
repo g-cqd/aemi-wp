@@ -2,7 +2,7 @@
     "name": "@aemi/scripts",
     "version": "2.0.12",
     "private": true,
-    "description": "Aemi theme frontend JavaScript (legacy build chain; will be replaced in P3c)",
+    "description": "Aemi theme frontend JavaScript — rollup bundle (IIFE) of aemi.js, minified by terser to aemi.min.js.",
     "license": "GPL-3.0-or-later",
     "scripts": {
         "clean": "rm -f aemi.bundle.js aemi.min.js",

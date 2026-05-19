@@ -2,7 +2,7 @@
     "name": "@aemi/styles",
     "version": "2.0.12",
     "private": true,
-    "description": "Aemi theme stylesheets (legacy build chain; will be replaced in P3c)",
+    "description": "Aemi theme stylesheets — concatenates the public/ partials, then runs clean-css to produce style.min.css.",
     "license": "GPL-3.0-or-later",
     "scripts": {
         "build": "make all",
