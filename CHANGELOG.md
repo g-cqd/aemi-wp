@@ -1,5 +1,44 @@
 # Changelog
 
+## 3.0.0 (unreleased)
+
+### Breaking changes
+
+* **SEO meta tags, Open Graph, Twitter Card, Analytics, and custom JS
+  Customizer features have moved to the [Aemi Companion](plugins/aemi-companion/)
+  plugin** (separate install, version 1.0.0). Existing Customizer values
+  are preserved verbatim — install the companion plugin to keep the
+  features active. See `UPGRADE.md` for the migration map.
+  Drivers: WordPress.org Theme Review Team plugin-territory split
+  (P1e E1-E7, E14).
+
+### Security
+
+* Hardened every migrated metabox save handler: `wp_unslash` everywhere,
+  type-aware sanitizers (`esc_url_raw` for image URLs,
+  `sanitize_textarea_field` for description/keywords, enum allowlists
+  for Open Graph type and Twitter Card type). Fixes P1a S-08, S-09, S-10.
+* Replaced the fake `aemi_raw_js_code` sanitizer (no-op pass-through)
+  with a capability-aware sanitizer in the companion plugin: only
+  users with `unfiltered_html` can save raw JS; everyone else gets
+  `wp_kses_post`. Fixes P1a S-03.
+* Custom header/footer scripts are now emitted via `wp_add_inline_script`
+  on dedicated registered handles so WP's script-strategy pipeline can
+  attach `defer`/`async`/nonces. Fixes P1a S-01, S-02.
+* Open Graph `og:url` no longer reflects `$wp->request`; uses
+  `get_permalink` on singular and the canonical home URL on archives.
+  Fixes P1a S-20.
+
+### Changed
+
+* Google Analytics integration in the companion plugin drops the legacy
+  `analytics.js` (Universal Analytics) branch entirely. UA was retired
+  in July 2023. GA4 / gtag.js only. Fixes P1c W7.
+* Added `preconnect` resource hint for `googletagmanager.com` when
+  analytics is enabled.
+* Bing verification token is now validated against a hex pattern at
+  save and emitted only when non-empty.
+
 ## 2.0.12
 
 * Fixed : Bug with Preformatted / Code block
