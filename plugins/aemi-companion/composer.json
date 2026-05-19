@@ -1,0 +1,26 @@
+{
+    "name": "aemi-dev/aemi-companion",
+    "description": "Companion plugin for the Aemi WordPress theme: SEO meta tags, Open Graph, Twitter Card, Analytics, and custom header/footer scripts.",
+    "type": "wordpress-plugin",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/aemi-dev/aemi-wp",
+    "authors": [
+        {
+            "name": "Guillaume COQUARD",
+            "homepage": "https://aemi.dev/"
+        }
+    ],
+    "require": {
+        "php": ">=8.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "AemiCompanion\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    },
+    "minimum-stability": "stable"
+}
