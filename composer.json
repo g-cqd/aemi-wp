@@ -26,6 +26,12 @@
         "yoast/phpunit-polyfills": "^2.0",
         "brain/monkey": "^2.6"
     },
+    "autoload-dev": {
+        "psr-4": {
+            "Aemi\\Tests\\": "tests/",
+            "AemiCompanion\\": "plugins/aemi-companion/src/"
+        }
+    },
     "scripts": {
         "lint": "phpcs --standard=phpcs.xml.dist",
         "lint:fix": "phpcbf --standard=phpcs.xml.dist",
