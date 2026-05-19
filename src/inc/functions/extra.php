@@ -1,13 +1,5 @@
 <?php
 
-if (!function_exists('aemi_log'))
-{
-	function aemi_log(...$params)
-	{
-		?><script>console.log(<?php echo json_encode( $params ) ?>);</script><?php
-	}
-}
-
 if (!function_exists('aemi_category_transient_flusher'))
 {
 	function aemi_category_transient_flusher()
