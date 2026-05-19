@@ -130,10 +130,10 @@ if ( ! function_exists( 'aemi_setup' ) ) {
 
 if ( ! function_exists( 'aemi_header_menu_filter' ) ) {
 	function aemi_header_menu_filter( $items, $args ) {
-		if ( $args->theme_location == 'header-menu' ) {
+		if ( $args->theme_location === 'header-menu' ) {
 			$top_level_links = 0;
 			foreach ( $items as $key => $item ) {
-				if ( $item->menu_item_parent == 0 ) {
+				if ( $item->menu_item_parent === 0 ) {
 					++$top_level_links;
 				}
 				if ( $top_level_links > 3 ) {

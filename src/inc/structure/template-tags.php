@@ -54,7 +54,7 @@ if ( ! function_exists( 'aemi_post_thumbnail' ) ) {
 if ( ! function_exists( 'aemi_featured_image' ) ) {
 	function aemi_featured_image() {
 		$single_attachment = is_enabled( 'aemi_post_single_attachment', 1 );
-		$no_img            = get_theme_mod( 'aemi_post_layout', 'cover' ) == 'no_img';
+		$no_img            = get_theme_mod( 'aemi_post_layout', 'cover' ) === 'no_img';
 		if ( has_post_thumbnail() && ( is_singular() && $single_attachment || ! $no_img ) ) {
 			?><div class="post-attachment">
 			<?php
@@ -94,16 +94,16 @@ if ( ! function_exists( 'aemi_info_dates' ) ) {
 		$singular = is_singular();
 
 		$pub_mod    = get_theme_mod( aemi_type( 'published_date' ), 'both' );
-		$pub_both   = $pub_mod == 'both';
-		$pub_none   = $pub_mod == 'none';
-		$pub_single = $pub_mod == 'single';
-		$pub_loop   = $pub_mod == 'loop';
+		$pub_both   = $pub_mod === 'both';
+		$pub_none   = $pub_mod === 'none';
+		$pub_single = $pub_mod === 'single';
+		$pub_loop   = $pub_mod === 'loop';
 
 		$upt_mod    = get_theme_mod( aemi_type( 'updated_date' ), 'none' );
-		$upt_both   = $upt_mod == 'both';
-		$upt_none   = $upt_mod == 'none';
-		$upt_single = $upt_mod == 'single';
-		$upt_loop   = $upt_mod == 'loop';
+		$upt_both   = $upt_mod === 'both';
+		$upt_none   = $upt_mod === 'none';
+		$upt_single = $upt_mod === 'single';
+		$upt_loop   = $upt_mod === 'loop';
 
 		$pub = ! $pub_none && ( $pub_both || ( $singular && $pub_single || ! $singular && $pub_loop ) );
 
@@ -165,10 +165,10 @@ if ( ! function_exists( 'aemi_info_dates' ) ) {
 if ( ! function_exists( 'aemi_info_author' ) ) {
 	function aemi_info_author() {
 		$author_mod    = get_theme_mod( aemi_type( 'author' ), 'both' );
-		$author_both   = $author_mod == 'both';
-		$author_none   = $author_mod == 'none';
-		$author_single = $author_mod == 'single';
-		$author_loop   = $author_mod == 'loop';
+		$author_both   = $author_mod === 'both';
+		$author_none   = $author_mod === 'none';
+		$author_single = $author_mod === 'single';
+		$author_loop   = $author_mod === 'loop';
 		$singular      = is_singular();
 		if ( ! $author_none && ( $author_both || ( ( $singular && $author_single ) || ( ! $singular && $author_loop ) ) ) ) {
 			$tag       = 'div';
@@ -199,15 +199,15 @@ if ( ! function_exists( 'aemi_info_author' ) ) {
 
 if ( ! function_exists( 'aemi_sticky_badge' ) ) {
 	function aemi_sticky_badge( $post_type ) {
-		if ( $post_type == 'post' ) {
+		if ( $post_type === 'post' ) {
 			$singular      = is_singular();
 			$in_loop       = ! $singular;
 			$is_sticky     = is_sticky();
 			$sticky_mod    = get_theme_mod( aemi_type( 'show_sticky_badge' ), 'both' );
-			$sticky_both   = $sticky_mod == 'both';
-			$sticky_single = $sticky_mod == 'single';
-			$sticky_loop   = $sticky_mod == 'loop';
-			$sticky_none   = $sticky_mod == 'none';
+			$sticky_both   = $sticky_mod === 'both';
+			$sticky_single = $sticky_mod === 'single';
+			$sticky_loop   = $sticky_mod === 'loop';
+			$sticky_none   = $sticky_mod === 'none';
 			if ( $is_sticky && ! $sticky_none && ( $sticky_both || ( $singular && $sticky_single || ! $singular && $sticky_loop ) ) ) {
 				return true;
 			}
@@ -219,13 +219,13 @@ if ( ! function_exists( 'aemi_sticky_badge' ) ) {
 if ( ! function_exists( 'aemi_show_excerpt' ) ) {
 	function aemi_show_excerpt( $post_type ) {
 		if ( ! is_singular() ) {
-			if ( $post_type == 'post' ) {
+			if ( $post_type === 'post' ) {
 				$is_sticky          = is_sticky();
 				$excerpt_mod        = get_theme_mod( aemi_type( 'show_excerpt' ), 'sticky_only' );
-				$excerpt_both       = $excerpt_mod == 'both';
-				$excerpt_sticky     = $excerpt_mod == 'sticky_only';
-				$excerpt_non_sticky = $excerpt_mod == 'non_sticky_only';
-				$excerpt_none       = $excerpt_mod == 'none';
+				$excerpt_both       = $excerpt_mod === 'both';
+				$excerpt_sticky     = $excerpt_mod === 'sticky_only';
+				$excerpt_non_sticky = $excerpt_mod === 'non_sticky_only';
+				$excerpt_none       = $excerpt_mod === 'none';
 				if ( ! $excerpt_none && ( $excerpt_both || ( $is_sticky && $excerpt_sticky || ! $is_sticky && $excerpt_non_sticky ) ) ) {
 					return true;
 				}
@@ -241,7 +241,7 @@ if ( ! function_exists( 'aemi_meta_header' ) ) {
 	function aemi_meta_header() {
 		$p_type     = get_post_type();
 		$singular   = is_singular();
-		$categories = 'post' === $p_type && $singular && get_the_category_list() && get_theme_mod( aemi_type( 'category' ), 1 ) == 1;
+		$categories = 'post' === $p_type && $singular && get_the_category_list() && get_theme_mod( aemi_type( 'category' ), 1 ) === 1;
 		$excerpt    = aemi_show_excerpt( $p_type );
 		$sticky     = aemi_sticky_badge( $p_type );
 		$edit_link  = get_edit_post_link();
@@ -289,7 +289,7 @@ if ( ! function_exists( 'aemi_get_post_meta' ) ) {
 	function aemi_get_post_meta() {
 		$metas = array();
 		foreach ( get_post_taxonomies() as $tax ) {
-			if ( get_theme_mod( aemi_type( $tax ), 1 ) == 1 ) {
+			if ( get_theme_mod( aemi_type( $tax ), 1 ) === 1 ) {
 				if ( ( $tax === 'post_tag' ) || ( $tax !== 'category' && $tax !== 'post_format' ) ) {
 					$metas[] = $tax;
 				}
@@ -308,7 +308,7 @@ if ( ! function_exists( 'aemi_post_meta_footer' ) ) {
 			$meta_occ = array();
 			$one_meta = false;
 			foreach ( $metas as $meta ) {
-				if ( get_the_term_list( $post->ID, $meta ) != '' ) {
+				if ( get_the_term_list( $post->ID, $meta ) !== '' ) {
 					$one_meta          = true;
 					$meta_occ[ $meta ] = true;
 				}

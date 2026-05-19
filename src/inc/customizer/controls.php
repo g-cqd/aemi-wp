@@ -401,7 +401,7 @@ if ( ! function_exists( 'aemi_customizer_controls__post_types' ) ) {
 				}
 			}
 
-			if ( $p_name == 'post' ) {
+			if ( $p_name === 'post' ) {
 				$setting = aemi_setting( $p_name, 'show_excerpt' );
 				$wp_customize->add_control(
 					new Aemi_Dropdown_Options(

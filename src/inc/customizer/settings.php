@@ -278,7 +278,7 @@ if ( ! function_exists( 'aemi_customizer_settings__post_types' ) ) {
 							'sanitize_callback' => 'aemi_sanitize_dropdown_options',
 						)
 					);
-				} elseif ( $m_name == 'updated_date' ) {
+				} elseif ( $m_name === 'updated_date' ) {
 					$wp_customize->add_setting(
 						$setting,
 						array(
@@ -291,7 +291,7 @@ if ( ! function_exists( 'aemi_customizer_settings__post_types' ) ) {
 				}
 			}
 
-			if ( $p_name == 'post' ) {
+			if ( $p_name === 'post' ) {
 				$wp_customize->add_setting(
 					aemi_setting( $p_name, 'show_excerpt' ),
 					array(

@@ -17,7 +17,7 @@ if ( ! function_exists( 'aemi_separate_comments' ) ) {
 
 if ( ! function_exists( 'aemi_display_comments' ) ) {
 	function aemi_display_comments() {
-		if ( comments_open() || '0' != get_comments_number() ) {
+		if ( comments_open() || '0' !== get_comments_number() ) {
 			comments_template( '/comments.php' );
 		}
 	}

@@ -14,12 +14,12 @@ if ( ! function_exists( 'aemi_format_title' ) ) {
 		$markup_title = '';
 		$markup_desc  = '';
 
-		if ( is_string( $title ) && $title != '' ) {
+		if ( is_string( $title ) && $title !== '' ) {
 			$markup_title = '<h1 class="post-title">' . esc_html( $title ) . '</h1>';
 		}
-		if ( is_string( $desc_class ) && is_string( $desc_content ) && $desc_class != '' && $desc_content != '' ) {
+		if ( is_string( $desc_class ) && is_string( $desc_content ) && $desc_class !== '' && $desc_content !== '' ) {
 			$markup_desc = '<div class="archive-type ' . esc_attr( $desc_class ) . '">' . esc_html( $desc_content ) . '</div>';
-		} elseif ( is_string( $desc_content ) && $desc_content != '' ) {
+		} elseif ( is_string( $desc_content ) && $desc_content !== '' ) {
 			$markup_desc = '<span class="screen-reader-text"> • ' . esc_html( $desc_content ) . '</span>';
 		}
 
@@ -105,7 +105,7 @@ if ( ! function_exists( 'aemi_get_title' ) ) {
 		switch ( true ) {
 			case is_search():
 				$query = get_search_query();
-				if ( $query == '' ) {
+				if ( $query === '' ) {
 					$title = __( 'What are you looking for?', 'aemi' );
 				} elseif ( have_posts() ) {
 						$title = esc_html( $query ) . ' • ' . __( 'Search Results', 'aemi' );
@@ -162,7 +162,7 @@ if ( ! function_exists( 'aemi_get_meta_desc' ) ) {
 				break;
 			case is_search():
 				$query = get_search_query();
-				if ( $query == '' ) {
+				if ( $query === '' ) {
 					$meta_desc = __( 'The search is not precise enough to display a relevant result.', 'aemi' );
 				} elseif ( have_posts() ) {
 						$meta_desc = __( 'Here are the search results for', 'aemi' ) . ': "' . esc_html( $query ) . '".';
@@ -177,7 +177,7 @@ if ( ! function_exists( 'aemi_get_meta_desc' ) ) {
 			case is_front_page():
 			case is_home():
 				$meta_desc = get_theme_mod( 'aemi_site_description', '' );
-				if ( $meta_desc == '' ) {
+				if ( $meta_desc === '' ) {
 					$meta_desc = get_bloginfo( 'description' );
 				}
 				break;
@@ -187,7 +187,7 @@ if ( ! function_exists( 'aemi_get_meta_desc' ) ) {
 				}
 				break;
 		}
-		if ( $meta_desc == '' ) {
+		if ( $meta_desc === '' ) {
 			$meta_desc = wp_trim_words( aemi_get_the_content( $wp_post ), 25, '...' );
 		}
 
@@ -251,7 +251,7 @@ if ( ! function_exists( 'aemi_title_parts' ) ) {
 if ( ! function_exists( 'aemi_title_separator' ) ) {
 	function aemi_title_separator( $sep ) {
 		$mod = get_theme_mod( 'aemi_title_separator', '•' );
-		if ( $mod == '' ) {
+		if ( $mod === '' ) {
 			return '•';
 		}
 		return $mod;

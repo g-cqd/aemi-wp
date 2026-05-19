@@ -2,7 +2,7 @@
 
 if ( ! function_exists( 'aemi_aside_search' ) ) {
 	function aemi_aside_search() {
-		if ( get_theme_mod( 'aemi_search_button_display', 1 ) == 1 ) {
+		if ( get_theme_mod( 'aemi_search_button_display', 1 ) === 1 ) {
 			?><div id="search-wrapper" class="wrapper" aria-hidden="true" inert>
 				<?php get_search_form(); ?>
 			</div>
@@ -61,7 +61,7 @@ if ( ! function_exists( 'aemi_aside_wrapper_menu' ) ) {
 				);
 			}
 
-			if ( get_theme_mod( 'aemi_color_scheme_user', 0 ) == 1 ) {
+			if ( get_theme_mod( 'aemi_color_scheme_user', 0 ) === 1 ) {
 				aemi_theme_switcher();
 			}
 
@@ -95,7 +95,7 @@ if ( ! function_exists( 'aemi_aside_wrapper_menu' ) ) {
 if ( ! function_exists( 'aemi_aside_progress_bar' ) ) {
 	function aemi_aside_progress_bar() {
 		if (
-			get_theme_mod( aemi_setting( get_post_type(), 'progress_bar' ), 1 ) == 1 &&
+			get_theme_mod( aemi_setting( get_post_type(), 'progress_bar' ), 1 ) === 1 &&
 			is_singular() ) {
 			?>
 			<div id="site-progress-bar"<?php echo has_post_thumbnail() ? ' class="color-scheme-dark"' : ''; ?>></div>
