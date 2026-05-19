@@ -1,33 +1,48 @@
 ---
-name: Issue Report
-about: Create an issue report to help Aemi developer improve the project
-title: ""
-labels: ""
+name: Bug report
+about: Report a defect in the Aemi theme
+title: "fix: "
+labels: ["bug", "needs-triage"]
 assignees: ""
 ---
 
-**Describe the bug**
-A clear and concise description of what the bug is.
+## Summary
 
-**To Reproduce**
-Steps to reproduce the behavior:
+A clear and concise description of the bug.
+
+## Steps to reproduce
 
 1. Go to '...'
-2. Click on '....'
-3. Scroll down to '....'
+2. Click on '...'
+3. Scroll down to '...'
 4. See error
 
-**Expected behavior**
-A clear and concise description of what you expected to happen.
+## Expected behavior
 
-**Screenshots**
-If applicable, add screenshots to help explain your problem.
+What you expected to happen.
 
-**Environment Description:**
+## Actual behavior
 
-- Aemi Version
-- WordPress Version
-- Related Plugins and their versions
+What actually happened. Include exact error messages.
 
-**Additional context**
-Add any other context about the problem here.
+## Environment
+
+- Aemi version:
+- WordPress version:
+- PHP version:
+- Active plugins (with versions):
+- Browser and version:
+- OS:
+
+## Screenshots / video
+
+If applicable, attach screenshots or a short screen recording.
+
+## Additional context
+
+Anything else that might help (recent changes, custom CSS, child theme, etc.).
+
+## Security note
+
+If this bug has security implications, **do not** complete this form.
+Follow `SECURITY.md` for private disclosure.
