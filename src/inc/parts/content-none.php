@@ -24,5 +24,5 @@
 			?></div>
 		</div>
 	</header>
-	<main class="post-content"><?php get_search_form(); ?></main>
+	<div class="post-content"><?php get_search_form(); ?></div>
 </article>

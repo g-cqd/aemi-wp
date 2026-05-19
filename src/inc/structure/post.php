@@ -58,9 +58,9 @@ if (!function_exists('aemi_post_content'))
 {
 	function aemi_post_content()
 	{
-		?><main class="post-content"><?php
+		?><div class="post-content"><?php
 			the_content();
 			aemi_page_navigation();
-		?></main><?php
+		?></div><?php
 	}
 }

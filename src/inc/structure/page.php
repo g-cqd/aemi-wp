@@ -30,9 +30,9 @@ if (!function_exists('aemi_page_content'))
 {
 	function aemi_page_content()
 	{
-		?><main class="post-content"><?php
+		?><div class="post-content"><?php
 			the_content();
 			aemi_page_navigation();
-		?></main><?php
+		?></div><?php
 	}
 }

@@ -33,9 +33,9 @@ if (have_posts())
     </header>
     <?php if ($query === '')
     {
-    ?><main class="post-content">
+    ?><div class="post-content">
         <?php get_search_form(); ?>
-    </main>
+    </div>
 </article><?php
     }
     else

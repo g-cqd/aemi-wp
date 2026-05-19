@@ -11,9 +11,9 @@ get_header();
             ?></div>
         </div>
     </header>
-    <main class="post-content"><?php
+    <div class="post-content"><?php
         get_search_form();
-    ?></main>
-</article><?php 
+    ?></div>
+</article><?php
 
 get_footer();
