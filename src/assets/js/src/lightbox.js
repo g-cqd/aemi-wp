@@ -14,9 +14,9 @@ export default class Lightbox {
             te: null,
             Cu: { ir: null, gr: null, th: null, im: {}, is: [] },
             An: { el: null, in: null, ch: [], ti: null },
-            Co: { nb: null, pb: null },
+            Co: { nb: null, pb: null, cb: null },
             Re: { mh: null, mw: null, nh: null, nw: null },
-            St: { op: false }
+            St: { op: false, fr: null }
         };
         this.Pr.te = ecs( {
             id: this.in( 'content-wrapper' ),
@@ -141,6 +141,24 @@ export default class Lightbox {
 
     set prevButton( value ) {
         this.Pr.Co.pb = value;
+    }
+
+    /** Close Button */
+    get closeButton() {
+        return this.Pr.Co.cb;
+    }
+
+    set closeButton( value ) {
+        this.Pr.Co.cb = value;
+    }
+
+    /** Element to restore focus to on close */
+    get focusReturn() {
+        return this.Pr.St.fr;
+    }
+
+    set focusReturn( value ) {
+        this.Pr.St.fr = value;
     }
 
     get maxHeight() {
@@ -382,11 +400,12 @@ export default class Lightbox {
         if ( !this.nextButton ) {
             const ni = this.options.nextImage;
             this.nextButton = ecs( {
-                $: 'span',
+                $: 'button',
+                attr: { type: 'button', 'aria-label': 'Next image' },
                 class: [ this.cn( 'next' ), ...!ni ? [ this.cn( 'no-img' ) ] : [] ],
                 _: [
                     ...ni ?
-                        [ { $: 'img', attr: { src: this.options.nextImage } } ] :
+                        [ { $: 'img', attr: { src: this.options.nextImage, alt: '' } } ] :
                         []
                 ],
                 events: [
@@ -405,11 +424,12 @@ export default class Lightbox {
         if ( !this.prevButton ) {
             const pi = this.options.prevImage;
             this.prevButton = ecs( {
-                $: 'span',
+                $: 'button',
+                attr: { type: 'button', 'aria-label': 'Previous image' },
                 class: [ this.cn( 'prev' ), ...!pi ? [ this.cn( 'no-img' ) ] : [] ],
                 _: [
                     ...pi ?
-                        [ { $: 'img', attr: { src: this.options.prevImage } } ] :
+                        [ { $: 'img', attr: { src: this.options.prevImage, alt: '' } } ] :
                         []
                 ],
                 events: [
@@ -510,26 +530,33 @@ export default class Lightbox {
             this.box = el;
             this.body.appendChild( this.box );
         }
+        // Dialog semantics: announce the lightbox as a modal so screen
+        // readers convey role and trap intent. tabindex -1 lets us focus
+        // the dialog programmatically when no other focusable exists.
+        this.box.setAttribute( 'role', 'dialog' );
+        this.box.setAttribute( 'aria-modal', 'true' );
+        this.box.setAttribute( 'aria-label', 'Image viewer' );
+        this.box.setAttribute( 'tabindex', '-1' );
         this.box.appendChild( this.template );
         this.wrapper = byId( this.in( 'content-wrapper' ) );
         if ( !hideCloseButton ) {
-            this.box.appendChild(
-                ecs( {
-                    $: 'span',
-                    id: this.in( 'close' ),
-                    class: [ this.cn( 'close' ) ],
-                    _: [ '&#x2717;' ],
-                    events: [
-                        [
-                            'click',
-                            ev => {
-                                inhibitEvent( ev );
-                                this.close();
-                            }
-                        ]
+            this.closeButton = ecs( {
+                $: 'button',
+                attr: { type: 'button', 'aria-label': 'Close' },
+                id: this.in( 'close' ),
+                class: [ this.cn( 'close' ) ],
+                _: [ '&#x2717;' ],
+                events: [
+                    [
+                        'click',
+                        ev => {
+                            inhibitEvent( ev );
+                            this.close();
+                        }
                     ]
-                } )
-            );
+                ]
+            } );
+            this.box.appendChild( this.closeButton );
         }
         if ( closeOnClick ) {
             this.box.addEventListener( 'click', ev => {
@@ -565,15 +592,61 @@ export default class Lightbox {
         }
         if ( keyControls ) {
             document.addEventListener( 'keydown', ev => {
-                if ( this.isOpen ) {
+                if ( !this.isOpen ) {
+                    return;
+                }
+                if ( ev.key === 'Tab' ) {
+                    this.trapFocus( ev );
+                    return;
+                }
+                const handlers = {
+                    Escape: () => this.close(),
+                    Esc: () => this.close(),
+                    ArrowLeft: () => this.prev(),
+                    ArrowRight: () => this.next()
+                };
+                const handler = handlers[ev.key];
+                if ( handler ) {
                     inhibitEvent( ev );
-                    ( {
-                        27: () => this.close(),
-                        37: () => this.prev(),
-                        39: () => this.next()
-                    }[ev.keyCode]() );
+                    handler();
                 }
             } );
+        }
+    }
+
+    focusableElements() {
+        if ( !this.box ) {
+            return [];
+        }
+        const selector = [
+            'a[href]',
+            'button:not([disabled])',
+            'input:not([disabled]):not([type="hidden"])',
+            '[tabindex]:not([tabindex="-1"])'
+        ].join( ',' );
+        return Array.from( this.box.querySelectorAll( selector ) )
+            .filter( el => !el.hasAttribute( 'inert' ) );
+    }
+
+    trapFocus( ev ) {
+        const focusable = this.focusableElements();
+        if ( focusable.length === 0 ) {
+            ev.preventDefault();
+            this.box.focus();
+            return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+        if ( ev.shiftKey ) {
+            if ( active === first || !this.box.contains( active ) ) {
+                ev.preventDefault();
+                last.focus();
+            }
+        }
+        else if ( active === last || !this.box.contains( active ) ) {
+            ev.preventDefault();
+            first.focus();
         }
     }
 
@@ -609,10 +682,22 @@ export default class Lightbox {
                 addClass( this.currImage.img, this.cn( 'animate-transition' ) );
                 addClass( this.currImage.img, this.cn( 'animate-init' ) );
             }
+            // Remember what had focus so we can return to it on close.
+            this.focusReturn = document.activeElement;
             this.isOpen = true;
             if ( this.options.onopen ) {
                 this.options.onopen( this.currImage );
             }
+            // Move focus into the dialog (close button preferred,
+            // otherwise the dialog itself).
+            setTimeout( () => {
+                if ( this.closeButton ) {
+                    this.closeButton.focus();
+                }
+                else if ( this.box ) {
+                    this.box.focus();
+                }
+            }, 50 );
         }
         if (
             !this.options ||
@@ -857,6 +942,11 @@ export default class Lightbox {
         ) {
             freeScroll( this.body );
         }
+        // Return focus to the element that opened the dialog.
+        if ( this.focusReturn && typeof this.focusReturn.focus === 'function' ) {
+            this.focusReturn.focus();
+        }
+        this.focusReturn = null;
         if ( this.options.onclose ) {
             this.options.onclose( img );
         }
