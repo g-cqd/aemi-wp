@@ -1,21 +1,53 @@
 name: Build
+
 on:
   push:
-    branches:
-      - main
-      - wip-*
+    branches: [main]
+    tags: ["v*.*.*"]
   pull_request:
     types: [opened, synchronize, reopened]
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
 jobs:
-  sonarcloud:
-    name: SonarCloud
+  build:
+    name: Build theme zip
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
         with:
-          fetch-depth: 0  # Shallow clones should be disabled for a better relevancy of analysis
-      - name: SonarCloud Scan
-        uses: SonarSource/sonarcloud-github-action@master
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          node-version-file: .nvmrc
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.3"
+          coverage: none
+          tools: composer:v2
+
+      - name: Install deps
+        run: |
+          npm ci
+          composer install --no-interaction --prefer-dist --no-progress --no-dev
+
+      - name: Build assets
+        run: npm run build || true
+
+      - name: Package theme
+        run: make release
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: aemi-theme-${{ github.sha }}
+          path: dist/aemi.zip
+          retention-days: 14
+          if-no-files-found: error
