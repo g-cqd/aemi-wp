@@ -143,7 +143,11 @@ if ( ! function_exists( 'aemi_pingback_header' ) )
 	{
 		if ( is_singular() && pings_open() )
 		{
-			echo '<link rel="pingback" href="', bloginfo( 'pingback_url' ), '">';
+			$pingback_url = get_bloginfo( 'pingback_url' );
+			if ( '' !== $pingback_url )
+			{
+				printf( '<link rel="pingback" href="%s">', esc_url( $pingback_url ) );
+			}
 		}
 	}
 }
