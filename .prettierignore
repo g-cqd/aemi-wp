@@ -1,0 +1,11 @@
+node_modules/
+vendor/
+dist/
+src/assets/js/ext/
+*.min.js
+*.min.css
+src/assets/js/aemi.min.js
+src/assets/css/style.min.css
+package-lock.json
+composer.lock
+.aemi-modernization/

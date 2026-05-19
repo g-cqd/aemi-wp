@@ -1,0 +1,52 @@
+{
+    "name": "aemi-wp",
+    "version": "2.0.12",
+    "description": "Aemi — an aesthetic minimalist WordPress theme. Monorepo: theme + assets (+ companion plugin to be added).",
+    "private": true,
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/aemi-dev/aemi-wp",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/aemi-dev/aemi-wp.git"
+    },
+    "engines": {
+        "node": ">=22",
+        "npm": ">=10"
+    },
+    "workspaces": [
+        "src/assets/js",
+        "src/assets/js/ext",
+        "src/assets/css"
+    ],
+    "scripts": {
+        "env:start": "wp-env start",
+        "env:stop": "wp-env stop",
+        "env:destroy": "wp-env destroy",
+        "env:cli": "wp-env run cli",
+        "env:logs": "wp-env logs",
+        "build": "npm run build --workspaces --if-present",
+        "clean": "npm run clean --workspaces --if-present",
+        "lint:js": "eslint \"src/assets/js/src/**/*.js\" \"src/assets/js/aemi.js\"",
+        "lint:css": "stylelint \"src/assets/css/**/*.css\" --ignore-pattern \"src/assets/css/*.min.css\"",
+        "lint:php": "composer run lint",
+        "static:php": "composer run static",
+        "rector": "composer run rector",
+        "theme-check": "wp-env run cli wp plugin install theme-check --activate && wp-env run cli wp theme-check check aemi",
+        "test:e2e": "playwright test",
+        "test:a11y": "playwright test --config=playwright.a11y.config.ts",
+        "lhci": "lhci autorun",
+        "format": "prettier --write \"**/*.{js,css,json,md}\" --ignore-path .gitignore"
+    },
+    "devDependencies": {
+        "@lhci/cli": "^0.14.0",
+        "@playwright/test": "^1.48.0",
+        "@wordpress/env": "^10.0.0",
+        "@wordpress/eslint-plugin": "^21.0.0",
+        "@wordpress/scripts": "^30.0.0",
+        "@wordpress/stylelint-config": "^23.0.0",
+        "axe-core": "^4.10.0",
+        "eslint": "^9.12.0",
+        "prettier": "^3.3.3",
+        "stylelint": "^16.10.0"
+    }
+}

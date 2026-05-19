@@ -1,0 +1,24 @@
+includes:
+    - vendor/szepeviktor/phpstan-wordpress/extension.neon
+
+parameters:
+    level: 5
+
+    paths:
+        - src
+
+    excludePaths:
+        - src/assets/js/*
+        - src/assets/css/*
+        - src/assets/index.php
+
+    bootstrapFiles:
+        - phpstan-bootstrap.php
+
+    treatPhpDocTypesAsCertain: false
+
+    ignoreErrors:
+        # Populate baseline after first run; do not blanket-ignore.
+
+    parallel:
+        maximumNumberOfProcesses: 8

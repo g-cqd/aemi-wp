@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<ruleset name="aemi">
+    <description>Coding standards for the Aemi WordPress theme.</description>
+
+    <file>./src</file>
+
+    <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/vendor/*</exclude-pattern>
+    <exclude-pattern>*/dist/*</exclude-pattern>
+    <exclude-pattern>*.min.css</exclude-pattern>
+    <exclude-pattern>*.min.js</exclude-pattern>
+    <exclude-pattern>src/assets/js/ext/*</exclude-pattern>
+
+    <arg name="basepath" value="."/>
+    <arg name="extensions" value="php"/>
+    <arg name="parallel" value="8"/>
+    <arg name="colors"/>
+    <arg value="ps"/>
+
+    <rule ref="WordPress">
+        <!--
+            P3 will likely justify a few targeted exclusions once the audit lands.
+            Until then, run with the full WordPress standard to surface every issue.
+        -->
+    </rule>
+
+    <rule ref="WordPress.WP.I18n">
+        <properties>
+            <property name="text_domain" type="array" value="aemi"/>
+        </properties>
+    </rule>
+
+    <rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+        <properties>
+            <property name="prefixes" type="array" value="aemi"/>
+        </properties>
+    </rule>
+
+    <rule ref="PHPCompatibilityWP"/>
+    <config name="testVersion" value="8.2-"/>
+
+    <config name="minimum_wp_version" value="6.5"/>
+</ruleset>

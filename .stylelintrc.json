@@ -1,0 +1,15 @@
+{
+    "extends": ["@wordpress/stylelint-config"],
+    "ignoreFiles": [
+        "node_modules/**",
+        "vendor/**",
+        "dist/**",
+        "**/*.min.css",
+        ".aemi-modernization/**"
+    ],
+    "rules": {
+        "no-descending-specificity": null,
+        "selector-class-pattern": null,
+        "max-line-length": 200
+    }
+}

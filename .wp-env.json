@@ -1,0 +1,25 @@
+{
+    "$schema": "https://raw.githubusercontent.com/WordPress/gutenberg/trunk/schemas/json/wp-env.json",
+    "core": "WordPress/WordPress#trunk",
+    "phpVersion": "8.3",
+    "mappings": {
+        "wp-content/themes/aemi": "./src"
+    },
+    "plugins": [],
+    "config": {
+        "WP_DEBUG": true,
+        "WP_DEBUG_LOG": true,
+        "WP_DEBUG_DISPLAY": false,
+        "SCRIPT_DEBUG": false,
+        "WP_ENVIRONMENT_TYPE": "development"
+    },
+    "env": {
+        "tests": {
+            "core": "WordPress/WordPress#6.5",
+            "phpVersion": "8.2",
+            "mappings": {
+                "wp-content/themes/aemi": "./src"
+            }
+        }
+    }
+}
