@@ -6,28 +6,22 @@ add_action( 'customize_register', 			'aemi_load_customize_controls', 0 );
 // -- Register Aemi Customizer -- Panel -- //
 add_action( 'customize_register', 			'aemi_customizer_panels' );
 // -- Register Aemi Customizer -- Settings -- //
-add_action( 'customize_register',			'aemi_customizer_settings__analytics' );
 add_action( 'customize_register',			'aemi_customizer_settings__colors' );
 add_action( 'customize_register',			'aemi_customizer_settings__content_loop' );
-add_action( 'customize_register',			'aemi_customizer_settings__custom_scripts' );
 add_action( 'customize_register',			'aemi_customizer_settings__header' );
 add_action( 'customize_register',			'aemi_customizer_settings__homepage' );
 add_action( 'customize_register',			'aemi_customizer_settings__identity' );
 add_action( 'customize_register',			'aemi_customizer_settings__post_types' );
 add_action( 'customize_register',			'aemi_customizer_settings__search' );
-add_action( 'customize_register',			'aemi_customizer_settings__seo' );
 add_action( 'customize_register',			'aemi_customizer_settings__widgets' );
 // -- Register Aemi Customizer -- Controls -- //
-add_action( 'customize_register', 			'aemi_customizer_controls__analytics' );
 add_action( 'customize_register', 			'aemi_customizer_controls__colors' );
 add_action( 'customize_register', 			'aemi_customizer_controls__content_loop' );
-add_action( 'customize_register', 			'aemi_customizer_controls__custom_scripts' );
 add_action( 'customize_register', 			'aemi_customizer_controls__header' );
 add_action( 'customize_register', 			'aemi_customizer_controls__homepage' );
 add_action( 'customize_register', 			'aemi_customizer_controls__identity' );
 add_action( 'customize_register', 			'aemi_customizer_controls__post_types' );
 add_action( 'customize_register', 			'aemi_customizer_controls__search' );
-add_action( 'customize_register', 			'aemi_customizer_controls__seo' );
 add_action( 'customize_register', 			'aemi_customizer_controls__widgets' );
 
 // -- General -- //
@@ -48,8 +42,6 @@ add_filter( 'document_title_parts',			'aemi_title_parts' );
 add_filter( 'document_title_separator',		'aemi_title_separator' );
 
 // -- Head -- //
-add_action( 'aemi_head', 					'aemi_ga_script', 10 );
-add_action( 'aemi_head', 					'aemi_bing_meta_tag', 20 );
 add_action( 'aemi_head',					'aemi_pingback_header' );
 
 // -- Header -- //

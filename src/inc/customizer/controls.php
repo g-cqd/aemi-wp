@@ -1,53 +1,5 @@
 <?php
 
-if (!function_exists('aemi_customizer_controls__analytics')) {
-    function aemi_customizer_controls__analytics($wp_customize)
-    {
-        $wp_customize->add_control('aemi_ga_id', [
-            'label'     =>      __('Google Analytics ID', 'aemi'),
-            'description'   =>  __('Enter your Google Analytics ID to set up Google Analytics on this website.', 'aemi'),
-            'section'   =>      'aemi_analytics',
-            'settings'  =>      'aemi_ga_id',
-            'type'      =>      'input'
-        ]);
-
-
-        $wp_customize->add_control(
-            new Aemi_Dropdown_Options(
-                $wp_customize,
-                'aemi_ga_type',
-                [
-                'label'     =>      __('Google Analytics Method', 'aemi'),
-                'description'   =>  __('Choose the method to set up Google Analytics. If "gtag.js" or "analytics.js" is selected, please fill your Google Analytics ID.', 'aemi'),
-                'section'   =>      'aemi_analytics',
-                'settings'  =>      'aemi_ga_type',
-                'choices'   =>      [
-                    'none'  => __('None', 'aemi'),
-                    'gtag'  => __('gtag.js', 'aemi'),
-               'analytics'  => __('analytics.js', 'aemi')
-                ]
-            ]
-            )
-        );
-
-        $wp_customize->add_control('aemi_bing_meta_tag', [
-            'label'     =>      __('Enable Bing Meta Tag', 'aemi'),
-            'description'   =>  __('Enable this feature to be able to set up Bing Webmaster Tools on this website.', 'aemi'),
-            'section'   =>      'aemi_analytics',
-            'settings'  =>      'aemi_bing_meta_tag',
-            'type'      =>      'checkbox'
-        ]);
-
-        $wp_customize->add_control('aemi_bing_meta_tag_content', [
-            'label'     =>      __('Bing Meta Tag', 'aemi'),
-            'description'   =>  __('Enter your Bing Meta Tag to set up Bing Webmaster Tools on this website.', 'aemi'),
-            'section'   =>      'aemi_analytics',
-            'settings'  =>      'aemi_bing_meta_tag_content',
-            'type'      =>      'input'
-        ]);
-    }
-}
-
 if (!function_exists('aemi_customizer_controls__colors')) {
     function aemi_customizer_controls__colors($wp_customize)
     {
@@ -206,25 +158,6 @@ if (!function_exists('aemi_customizer_controls__content_loop')) {
                 'choices'   =>      $custom_types
             ]
         ));
-    }
-}
-
-if (!function_exists('aemi_customizer_controls__custom_scripts')) {
-    function aemi_customizer_controls__custom_scripts($wp_customize)
-    {
-        $wp_customize->add_control('aemi_header_js_code', [
-            'label'     =>      __('Header JS Script', 'aemi'),
-            'description'   =>  __('Add JS scripts to wp-head. No need to add script tag.', 'aemi'),
-            'section'   =>      'aemi_scripts',
-            'type'      =>      'textarea'
-        ]);
-
-        $wp_customize->add_control('aemi_footer_js_code', [
-            'label'     =>      __('Footer JS Script', 'aemi'),
-            'description'   =>  __('Add JS scripts to wp-footer. No need to add script tag.', 'aemi'),
-            'section'   =>      'aemi_scripts',
-            'type'      =>      'textarea'
-        ]);
     }
 }
 
@@ -529,66 +462,6 @@ if (!function_exists('aemi_customizer_controls__search')) {
     }
 }
 
-
-if (!function_exists('aemi_customizer_controls__seo')) {
-    function aemi_customizer_controls__seo($wp_customize)
-    {
-        $wp_customize->add_control('aemi_add_meta_tags', [
-            'label'     =>      __('Enable Meta Tags', 'aemi'),
-            'description'   =>  __('Be able to fill author, description and keywords informations to define your content to search engines.', 'aemi'),
-            'section'   =>      'aemi_seo',
-            'settings'  =>      'aemi_add_meta_tags',
-            'type'      =>      'checkbox'
-        ]);
-
-        $wp_customize->add_control('aemi_add_meta_og', [
-            'label'     =>      __('Enable Open Graph', 'aemi'),
-            'description'   =>  __('Open Graph is an internet protocol that was originally created by Facebook to standardize the use of metadata within a webpage to represent the content of a page. – from freeCodeCamp', 'aemi'),
-            'section'   =>      'aemi_seo',
-            'settings'  =>      'aemi_add_meta_og',
-            'type'      =>      'checkbox'
-        ]);
-
-        $wp_customize->add_control('aemi_add_meta_twitter', [
-            'label'     =>      __('Enable Twitter Cards', 'aemi'),
-            'description'   =>  __('Add Twitter-specific informations to your content.', 'aemi'),
-            'section'   =>      'aemi_seo',
-            'settings'  =>      'aemi_add_meta_twitter',
-            'type'      =>      'checkbox'
-        ]);
-
-        $wp_customize->add_control(new Aemi_Dropdown_Options(
-            $wp_customize,
-            'aemi_meta_twitter_card',
-            [
-             'label'     =>      __('Twitter Card Type', 'aemi'),
-             'description'   =>  __('How would you like your content to be displayed in tweets.', 'aemi'),
-             'section'   =>      'aemi_seo',
-             'settings'  =>      'aemi_meta_twitter_card',
-             'choices'  => [
-                'summary'   => __('Summary Card', 'aemi'),
-                'summary_large_image'   => __('Summary Card with Large Image', 'aemi'),
-             ]
-        ]
-        ));
-
-        $wp_customize->add_control('aemi_meta_twitter_site', [
-            'label'     =>      __('Twitter: Site Information', 'aemi'),
-            'description'   =>  __('Enter your @username for the website used in the card footer.', 'aemi'),
-            'section'   =>      'aemi_seo',
-            'settings'  =>      'aemi_meta_twitter_site',
-            'type'      =>      'input'
-        ]);
-
-        $wp_customize->add_control('aemi_meta_twitter_creator', [
-            'label'     =>      __('Twitter: Creator Information', 'aemi'),
-            'description'   =>  __('Enter your @username for the content creator / author.', 'aemi'),
-            'section'   =>      'aemi_seo',
-            'settings'  =>      'aemi_meta_twitter_creator',
-            'type'      =>      'input'
-        ]);
-    }
-}
 
 if (!function_exists('aemi_customizer_controls__widgets')) {
     function aemi_customizer_controls__widgets($wp_customize)

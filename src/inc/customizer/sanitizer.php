@@ -61,14 +61,6 @@ if (!function_exists('aemi_sanitize_dropdown_pages'))
     }
 }
 
-if (!function_exists('aemi_raw_js_code'))
-{
-    function aemi_raw_js_code($input)
-    {
-        return $input;
-    }
-}
-
 if (!function_exists('aemi_sanitize_media'))
 {
     function aemi_sanitize_media($filename)

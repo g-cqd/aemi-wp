@@ -12,11 +12,6 @@ if (!function_exists('aemi_customizer_panels'))
             'description'    => __('Customize Aemi Settings and Features', 'aemi'),
         ]);
 
-        $wp_customize->add_section('aemi_analytics', [
-            'panel'      => 'aemi_panel',
-            'title'      => __('Analytics', 'aemi'),
-        ]);
-
         $wp_customize->add_section('aemi_colors', [
             'panel'      => 'aemi_panel',
             'title'      => __('Colors', 'aemi'),
@@ -25,11 +20,6 @@ if (!function_exists('aemi_customizer_panels'))
         $wp_customize->add_section('aemi_loop', [
             'panel'      => 'aemi_panel',
             'title'      => __('Content Loop', 'aemi'),
-        ]);
-
-        $wp_customize->add_section('aemi_scripts', [
-            'panel'      => 'aemi_panel',
-            'title'      => __('Custom Scripts', 'aemi'),
         ]);
 
         $wp_customize->add_section('aemi_header', [
@@ -50,11 +40,6 @@ if (!function_exists('aemi_customizer_panels'))
         $wp_customize->add_section('aemi_search', [
             'panel'      => 'aemi_panel',
             'title'      => __('Search', 'aemi'),
-        ]);
-
-        $wp_customize->add_section('aemi_seo', [
-            'panel'      => 'aemi_panel',
-            'title'      => __('SEO', 'aemi'),
         ]);
 
         $wp_customize->add_section('aemi_widgets', [
