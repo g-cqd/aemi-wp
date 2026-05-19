@@ -1,5 +1,14 @@
 {
-  "devDependencies": {
-    "clean-css-cli": "^5.3.0"
-  }
+    "name": "@aemi/styles",
+    "version": "2.0.12",
+    "private": true,
+    "description": "Aemi theme stylesheets (legacy build chain; will be replaced in P3c)",
+    "license": "GPL-3.0-or-later",
+    "scripts": {
+        "build": "make all",
+        "clean": "make clean"
+    },
+    "devDependencies": {
+        "clean-css-cli": "^5.6.3"
+    }
 }

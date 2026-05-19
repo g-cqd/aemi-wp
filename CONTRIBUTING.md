@@ -9,26 +9,26 @@ modest performance bar. This guide explains how.
 
 ```bash
 # 1. Toolchain (one-time per machine)
-brew install composer node@22 git
-brew install --cask orbstack   # Docker daemon for wp-env
+brew install composer oven-sh/bun/bun git
+brew install --cask orbstack   # Docker daemon for wp-env (or Docker Desktop)
 
 # 2. Project setup
-npm ci
+bun install
 composer install
 
 # 3. Boot a local WordPress with the theme mounted
-npm run env:start
+bun run env:start
 # WordPress: http://localhost:8888  (login: admin / password)
 
 # 4. Run the quality gates
 composer run check        # PHPCS + PHPStan + Rector
-npm run lint:js
-npm run lint:css
-npm run theme-check       # WP.org Theme Review compliance
+bun run lint:js
+bun run lint:css
+bun run theme-check       # WP.org Theme Review compliance
 ```
 
-Stop the local environment with `npm run env:stop`. Reset it with
-`npm run env:destroy`.
+Stop the local environment with `bun run env:stop`. Reset it with
+`bun run env:destroy`.
 
 ## Branching model
 
@@ -81,8 +81,8 @@ Before opening:
 
 - [ ] Branch is rebased on the latest `main`
 - [ ] `composer run check` is green
-- [ ] `npm run lint:js`, `npm run lint:css` are green
-- [ ] `npm run theme-check` reports no errors or warnings
+- [ ] `bun run lint:js`, `bun run lint:css` are green
+- [ ] `bun run theme-check` reports no errors or warnings
 - [ ] If templates changed, manually verified in the dev environment
 - [ ] If user-facing behavior changed, updated `readme.txt` and `CHANGELOG.md`
 - [ ] If a Customizer setting was added, renamed, or removed, updated the

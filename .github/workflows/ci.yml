@@ -82,24 +82,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run lint:js
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run lint:js
 
   lint-css:
     name: Stylelint
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run lint:css
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run lint:css
 
   theme-check:
     name: Theme Check (WP.org compliance)
@@ -107,12 +105,11 @@ jobs:
     needs: [lint-php]
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: oven-sh/setup-bun@v2
         with:
-          node-version-file: .nvmrc
-          cache: npm
-      - run: npm ci
-      - run: npm run env:start
-      - run: npm run theme-check
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - run: bun run env:start
+      - run: bun run theme-check
       - if: always()
-        run: npm run env:stop
+        run: bun run env:stop

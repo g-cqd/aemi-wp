@@ -23,9 +23,9 @@ PR title MUST follow Conventional Commits, e.g.:
 ## Quality gates
 
 - [ ] `composer run check` is green (PHPCS + PHPStan + Rector)
-- [ ] `npm run lint:js` is green
-- [ ] `npm run lint:css` is green
-- [ ] `npm run theme-check` reports no errors and no warnings
+- [ ] `bun run lint:js` is green
+- [ ] `bun run lint:css` is green
+- [ ] `bun run theme-check` reports no errors and no warnings
 - [ ] Manually verified in `npm run env:start`
 - [ ] Tests added or updated for non-trivial logic
 

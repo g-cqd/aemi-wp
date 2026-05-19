@@ -1,7 +1,12 @@
 {
-  "devDependencies": {
-    "eslint": "^7.25.0",
-    "rollup": "^2.45.2",
-    "terser": "^5.6.1"
-  }
+    "name": "@aemi/ext",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Aemi extended JS library (third-party, GPL-compatible)",
+    "license": "GPL-3.0-or-later",
+    "type": "module",
+    "devDependencies": {
+        "rollup": "^4.24.0",
+        "terser": "^5.36.0"
+    }
 }
