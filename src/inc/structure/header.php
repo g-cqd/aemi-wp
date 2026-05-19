@@ -9,15 +9,15 @@ if (!function_exists('aemi_theme_switcher'))
 		?><div id="header-settings" class="header-block">
 			<form class="settings-set" id="color-scheme-selector">
 				<div class="color-scheme-option">
-					<input type="radio" id="light-scheme-option" class="color-scheme-input" name="color-scheme-option"<?php echo $scheme == 'light' ? $s : '' ?>>
+					<input type="radio" id="light-scheme-option" class="color-scheme-input" name="color-scheme-option"<?php echo esc_attr( 'light' === $scheme ? $s : '' ) ?>>
 					<label for="light-scheme-option" class="color-scheme-label"><?php echo esc_html__('Light', 'aemi'); ?></label>
 				</div>
 				<div class="color-scheme-option">
-					<input type="radio" id="dark-scheme-option" class="color-scheme-input" name="color-scheme-option"<?php echo $scheme == 'dark' ? $s : '' ?>>
+					<input type="radio" id="dark-scheme-option" class="color-scheme-input" name="color-scheme-option"<?php echo esc_attr( 'dark' === $scheme ? $s : '' ) ?>>
 					<label for="dark-scheme-option" class="color-scheme-label"><?php echo esc_html__('Dark', 'aemi'); ?></label>
 				</div>
 				<div class="color-scheme-option">
-					<input type="radio" id="auto-scheme-option" class="color-scheme-input" name="color-scheme-option"<?php echo $scheme == 'auto' ? $s : '' ?>>
+					<input type="radio" id="auto-scheme-option" class="color-scheme-input" name="color-scheme-option"<?php echo esc_attr( 'auto' === $scheme ? $s : '' ) ?>>
 					<label for="auto-scheme-option" class="color-scheme-label"><?php echo esc_html__('Auto', 'aemi'); ?></label>
 				</div>
 			</form>
