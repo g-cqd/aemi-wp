@@ -320,11 +320,11 @@ if (!function_exists('aemi_filter_comment_text'))
 if (!function_exists('aemi_ensure_https'))
 {
 	function aemi_ensure_https($string) {
-		if (is_ssl())
+		if (!is_string($string) || $string === '')
 		{
-			return preg_replace('/http\:/', '', $string);
+			return $string;
 		}
-		return $string;
+		return set_url_scheme($string, is_ssl() ? 'https' : 'http');
 	}
 }
 
