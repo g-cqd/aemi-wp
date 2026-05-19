@@ -29,7 +29,7 @@ if (have_comments())
                     )
                 ),
                 number_format_i18n($comment_count),
-                '<span>' . get_the_title() . '</span>'
+                '<span>' . esc_html(get_the_title()) . '</span>'
             );
 
             ?></h3><?php
