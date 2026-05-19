@@ -32,7 +32,7 @@ if (!function_exists('aemi_footer_site_description'))
 		if (get_bloginfo('description'))
 		{
 			printf(
-				'<strong id="site-description" class="site-description h3">%s</strong>',
+				'<p id="site-description" class="site-description h3">%s</p>',
 				esc_html(get_bloginfo('description'))
 			);
 		}
