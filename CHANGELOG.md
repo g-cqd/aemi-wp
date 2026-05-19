@@ -39,6 +39,78 @@
 * Bing verification token is now validated against a hex pattern at
   save and emitted only when non-empty.
 
+### Added (theme.json + design tokens)
+
+* New `src/theme.json` (v3, `https://schemas.wp.org/trunk/theme.json`)
+  expressing the design tokens the theme already used in CSS:
+  - `settings.color.palette` with the 2.x scheme tokens, lifted to
+    WCAG 2.2 AA compliant values for the previously failing entries
+    (P1d A11-07/08/09): `text-optional` `#767676` / `#9a9a9a`,
+    `border` `#999` / `#7a7a7a`, `required` `#c00` (replaces pure red).
+  - `settings.color.link: true` (replaces `experimental-link-color`).
+  - `settings.spacing` with a 7-step rem scale, `customSpacingSize`,
+    and the `["px","em","rem","vh","vw","%","ch"]` unit set
+    (replaces `experimental-custom-spacing` / `custom-units`).
+  - `settings.typography.fontFamilies` declaring Inter, Inter Display,
+    Fira Code (with `fontFace` `file:` references that P3c will
+    physically resolve to self-hosted `.woff2` files), plus a system
+    fallback family.
+  - `settings.typography.fontSizes` (xs / s / m / l / xl / 2xl) with
+    fluid clamps where applicable.
+  - `settings.typography.lineHeight: true` (replaces
+    `add_theme_support('custom-line-height')`).
+  - `settings.layout.contentSize: 65ch`, `wideSize: 1024px` matching
+    the existing `--legible-width` and `aemi_content_width` constants
+    (replaces `add_theme_support('align-wide')`).
+  - `settings.appearanceTools: true` +
+    `settings.useRootPaddingAwareAlignments: true`.
+  - `styles.elements.h1..h6 / button / link / heading` mirroring the
+    existing CSS typography scale and link/button colour rules so the
+    block-editor preview matches the frontend.
+  - `styles.blocks` for `core/code`, `core/preformatted`,
+    `core/pullquote`, `core/quote`, `core/separator`, `core/table`,
+    `core/post-title`, `core/site-title`.
+* New `src/assets/css/block-overrides.css` placeholder (intentionally
+  empty for now) — enqueued with `wp-block-library` as a dependency so
+  the core block stylesheet remains the baseline. P3c will populate
+  this file with the small adjustments the theme still actually needs.
+
+### Removed (in favour of theme.json or because covered by core)
+
+* `add_theme_support('experimental-link-color')` — superseded by
+  `theme.json` `settings.color.link`.
+* `add_theme_support('experimental-custom-spacing')` — superseded by
+  `theme.json` `settings.spacing.customSpacingSize`.
+* `add_theme_support('align-wide')` — implied by `theme.json`
+  `settings.layout.wideSize`.
+* `add_theme_support('responsive-embeds')` — implicit in WP 5.9+.
+* `add_theme_support('custom-line-height')` — superseded by
+  `theme.json` `settings.typography.lineHeight`.
+* `add_theme_support('custom-units')` — superseded by `theme.json`
+  `settings.spacing.units`.
+* `add_theme_support('site-logo')` — Jetpack-only shim; core uses
+  `custom-logo` (kept).
+* `wp_dequeue_style('wp-block-library')` from `aemi_scripts()` — the
+  call was a documented anti-pattern that broke every Gutenberg block
+  beyond Paragraph / Heading / Image. Replaced with an
+  `aemi-block-overrides` stylesheet that depends on (and layers over)
+  the core block library.
+* Empty `aemi_customizer_settings__comments` stub function (entirely
+  commented-out body, no `add_action` registration).
+* Dead commented-out `aemi_post_font_heading` Customizer setting in
+  the content-loop section — fonts now in theme.json.
+* `aemi_customizer_controls__footer` callback — registered two
+  Dropdown_Options controls targeting settings (`aemi_footer_width`,
+  `aemi_footer_column_layout`) and a section (`aemi_footer`) that
+  were never defined; pure dead code.
+
+### Documentation
+
+* New `UPGRADE.md` at repo root: full 2.x -> 3.0.0 Customizer setting
+  migration table (kept-in-theme / moved-to-companion / moved-to-
+  theme.json), removed-features list, and step-by-step migration
+  instructions. Per CONTRIBUTING.md PR-checklist requirement.
+
 ## 2.0.12
 
 * Fixed : Bug with Preformatted / Code block
