@@ -443,8 +443,11 @@ a:visited {
 	font-weight: bold;
 	text-decoration: none;
 	opacity: 1;
-	outline: none;
 	transition: color var(--tr-short) var(--tr-func);
+}
+
+a:focus:not(:focus-visible) {
+	outline: 0;
 }
 
 a:hover,
@@ -653,9 +656,12 @@ summary {
 	cursor: pointer;
 	display: list-item;
 	list-style: none;
-	outline: none !important;
 	margin: 0 -0.8em;
 	padding: 0.8em;
+}
+
+summary:focus:not(:focus-visible) {
+	outline: 0;
 }
 
 summary:hover {
@@ -918,6 +924,11 @@ select:focus,
 textarea:focus {
 	border-color: var(--text-color);
 	color: var(--text-important);
+}
+
+input:focus:not(:focus-visible),
+select:focus:not(:focus-visible),
+textarea:focus:not(:focus-visible) {
 	outline: 0;
 	outline-offset: 0;
 }
