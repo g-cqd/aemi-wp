@@ -3,12 +3,13 @@ Theme Name: Aemi
 Theme URI: https://github.com/aemi-dev/aemi-wp/
 Author: Guillaume COQUARD
 Author URI: https://aemi.dev/
-Description: AeMi is designed to be an aesthetic minimalist wordpress theme. It provides a highly legible, clean, clear and really minimalist theme.
-Version: 2.0.12
-Tested up to: 5.7
-Requires PHP: 7.2
-License: GPL-3.0
-License URI: http://www.gnu.org/licenses/gpl-3.0.txt
-Tags: blog, photography, portfolio, one-column, grid-layout, block-styles, custom-background, custom-menu, custom-logo, featured-image-header, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, wide-blocks
+Description: Aemi is an aesthetic minimalist WordPress theme. It is highly legible, fast, accessibility-ready, GDPR-friendly, and Gutenberg/Site-Editor-aware. Companion plugin (aemi-companion) provides optional SEO, Open Graph, Twitter Card, Analytics, and custom-script features.
+Version: 3.0.0
+Requires at least: 6.5
+Tested up to: 6.7
+Requires PHP: 8.2
+License: GPL-3.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-3.0.html
 Text Domain: aemi
+Tags: blog, photography, portfolio, one-column, grid-layout, block-styles, custom-background, custom-menu, custom-logo, featured-image-header, featured-images, full-width-template, sticky-post, theme-options, threaded-comments, translation-ready, wide-blocks, accessibility-ready
 */

@@ -7,7 +7,7 @@
  */
 
 if ( ! defined( 'AEMI_THEME_VERSION' ) ) {
-    define( 'AEMI_THEME_VERSION', '3.0.0-dev' );
+    define( 'AEMI_THEME_VERSION', '3.0.0' );
 }
 
 if ( ! defined( 'WP_DEBUG' ) ) {

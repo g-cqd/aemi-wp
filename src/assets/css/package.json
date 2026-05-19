@@ -1,6 +1,6 @@
 {
     "name": "@aemi/styles",
-    "version": "2.0.12",
+    "version": "3.0.0",
     "private": true,
     "description": "Aemi theme stylesheets — concatenates the public/ partials, then runs clean-css to produce style.min.css.",
     "license": "GPL-3.0-or-later",

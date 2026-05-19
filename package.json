@@ -1,6 +1,6 @@
 {
     "name": "aemi-wp",
-    "version": "2.0.12",
+    "version": "3.0.0",
     "description": "Aemi — an aesthetic minimalist WordPress theme. Monorepo: theme + assets (+ companion plugin to be added).",
     "private": true,
     "license": "GPL-3.0-or-later",
