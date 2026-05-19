@@ -897,11 +897,24 @@ body:not(.color-scheme-dark) #site-header.color-scheme-dark .light-scheme-logo:n
 }
 
 .color-scheme-option .color-scheme-input {
-	display: none;
+	clip-path: polygon(0 0, 1px 0, 1px 1px, 0 1px);
+	height: 1px;
+	margin: 0;
+	opacity: 0;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	width: 1px;
+	word-wrap: normal;
 }
 
 .color-scheme-option .color-scheme-input:checked + .color-scheme-label {
 	background-color: var(--border);
+}
+
+.color-scheme-option .color-scheme-input:focus-visible + .color-scheme-label {
+	outline: 2px solid var(--text-important);
+	outline-offset: 2px;
 }
 
 /*--------------------------------------------------------------
