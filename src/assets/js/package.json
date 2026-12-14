@@ -12,7 +12,7 @@
         "build": "bun run pack"
     },
     "devDependencies": {
-        "rollup": "^4.24.0",
+        "rollup": "^2.80.0",
         "terser": "^5.36.0"
     }
 }
